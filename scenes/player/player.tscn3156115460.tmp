@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3 uid="uid://bp32v6ogcppbl"]
+
+[ext_resource type="PackedScene" uid="uid://ba1efnwa2ab70" path="res://scenes/characters/walking_character.tscn" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://bst34bciivckn" path="res://scenes/player/player.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://cj3hd7n1315ul" path="res://components/orientation_component.gd" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://d3w327n0sop6f" path="res://components/movement_component.gd" id="5_p47bc"]
+[ext_resource type="Script" uid="uid://cgcwa0a1wgaxn" path="res://components/mouse_input_component.gd" id="6_75vfm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p47bc"]
+
+[node name="Player" instance=ExtResource("1_dovo2")]
+script = ExtResource("2_gmlin")
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_p47bc")
+
+[node name="OrientationComponent" type="Node" parent="." index="4"]
+script = ExtResource("4_lvxji")
+metadata/_custom_type_script = "uid://cj3hd7n1315ul"
+
+[node name="MovementComponent" type="Node" parent="." index="5" node_paths=PackedStringArray("character")]
+script = ExtResource("5_p47bc")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://d3w327n0sop6f"
+
+[node name="MouseInputComponent" type="Node" parent="." index="6" node_paths=PackedStringArray("player")]
+script = ExtResource("6_75vfm")
+player = NodePath("..")
+metadata/_custom_type_script = "uid://cgcwa0a1wgaxn"

@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://c464e76c4i8g5"]
+
+[ext_resource type="Script" uid="uid://dryxujfychbgv" path="res://scenes/structure/room/room.gd" id="1_wn0kg"]
+[ext_resource type="PackedScene" uid="uid://2uni4p1xxjmq" path="res://assets/models/rooms/sample_room/sample_room.fbx" id="2_fs0ri"]
+[ext_resource type="PackedScene" uid="uid://cw5565mmfks3o" path="res://scenes/objects/point_light/point_light.tscn" id="3_lq42l"]
+[ext_resource type="PackedScene" uid="uid://d0b0shn6jorf0" path="res://scenes/objects/breaker_switch/breaker_switch.tscn" id="4_qmjtj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fs0ri"]
+size = Vector3(6, 4, 6)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_qmjtj"]
+data = PackedVector3Array(3, 4, -3, 3, 4, 3, 3, 0, 3, 3, 0, 3, 3, 0, -3, 3, 4, -3, -3, 0, 3, -3, 4, 3, -3, 4, -3, -3, 4, -3, -3, 0, -3, -3, 0, 3, -3, 4, 3, 3, 4, 3, 3, 4, -3, 3, 4, -3, -3, 4, -3, -3, 4, 3, 3, 0, 3, 3, 4, 3, -3, 4, 3, -3, 4, 3, -3, 0, 3, 3, 0, 3, 0.625, 0, -3, 3, 0, -3, 3, 0, 3, 3, 0, 3, -3, 0, 3, 0.625, 0, -3, -3, 0, 3, -0.625, 0, -3, 0.625, 0, -3, -0.625, 0, -3, -3, 0, 3, -3, 0, -3)
+
+[node name="Room" type="Area3D"]
+script = ExtResource("1_wn0kg")
+room_name = "Test Room"
+metadata/_custom_type_script = "uid://dryxujfychbgv"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_fs0ri")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_qmjtj")
+
+[node name="sample_room" parent="." instance=ExtResource("2_fs0ri")]
+
+[node name="PointLight" parent="." instance=ExtResource("3_lq42l")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 1.5604656, 3.9999995, 1.3666596)
+dependent = 1
+
+[node name="PointLight2" parent="." instance=ExtResource("3_lq42l")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 1.5604656, 3.9999995, -1.6333404)
+dependent = 1
+
+[node name="PointLight3" parent="." instance=ExtResource("3_lq42l")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -1.4395344, 3.9999995, 1.3666596)
+dependent = 1
+
+[node name="PointLight4" parent="." instance=ExtResource("3_lq42l")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -1.4395344, 3.9999995, -1.6333404)
+dependent = 1
+
+[node name="BreakerSwitch" parent="." node_paths=PackedStringArray("room") instance=ExtResource("4_qmjtj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06523126, 1.563262, 2.9152346)
+room = NodePath("..")
+
+[editable path="sample_room"]

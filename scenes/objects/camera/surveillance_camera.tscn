@@ -1,0 +1,262 @@
+[gd_scene load_steps=21 format=4 uid="uid://c4krg0vr86keh"]
+
+[ext_resource type="Script" uid="uid://b4r7e0tqde4ou" path="res://scenes/objects/camera/surveillance_camera.gd" id="1_nxe8l"]
+[ext_resource type="PackedScene" uid="uid://ckjo1aqqffdpx" path="res://assets/models/object/surveillance_camera/surveillance_camera.fbx" id="2_umhgj"]
+[ext_resource type="Texture2D" uid="uid://imq1pl7v82ay" path="res://assets/models/object/surveillance_camera/surveillance_camera_0.png" id="3_gebqa"]
+[ext_resource type="Script" uid="uid://c1cd7cxbbyar1" path="res://scenes/characters/ai/detection_field.gd" id="4_ft3vw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ft3vw"]
+resource_name = "surveillance_camera.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_gebqa")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ma3vx"]
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.375, 0.25, 0.3125, 0.75),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMABQAAAAQAAwAGAAIABgADAAUABAACAAYABQAHAAYABgAHAAQABAAHAAUA"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAPgAAAAAAAMA+AAAAPgAAoD4AAMA+AAAAPgAAoD4AAMC+AAAAvgAAoD4AAMA+AAAAPgAAAAAAAMC+AAAAvgAAAAAAAMA+AAAAvgAAoD4AAMC+AAAAvgAAAAAAAMC+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3oiku"]
+resource_name = "body"
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.375, 0.25, 0.3125, 0.75),
+"attribute_data": PackedByteArray("AADAPgAAID4AAMA+AAAAAAAAAAAAAAAAAAAAAAAAID4AAAAAAAAgPgAAwD4AACA+AADAPgAAoD4AAAAAAACgPgAAAD4AAKA+AAAAPgAAMD8AAAAAAAAwPwAAAAAAAKA+AAAAPgAAoD4AAIA+AACgPgAAgD4AADA/AAAAPgAAMD8AAIA+AACgPgAAwD4AAKA+AADAPgAA8D4AAIA+AADwPgAAwD4AACA+AADAPgAAAAAAAAA/AAAAAAAAAD8AACA+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_ft3vw"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAPgAAAAAAAMA+AAAAPgAAoD4AAMA+AAAAPgAAoD4AAMC+AAAAPgAAAAAAAMC+AAAAvgAAoD4AAMC+AAAAvgAAoD4AAMA+AAAAvgAAAAAAAMA+AAAAvgAAAAAAAMC+AAAAPgAAoD4AAMC+AAAAPgAAoD4AAMA+AAAAvgAAoD4AAMA+AAAAvgAAoD4AAMC+AAAAvgAAAAAAAMA+AAAAPgAAAAAAAMA+AAAAPgAAAAAAAMC+AAAAvgAAAAAAAMC+AAAAvgAAoD4AAMA+AAAAPgAAoD4AAMA+AAAAPgAAAAAAAMA+AAAAvgAAAAAAAMA+AAAAPgAAAAAAAMC+AAAAPgAAoD4AAMC+AAAAvgAAoD4AAMC+AAAAvgAAAAAAAMC+////f/9//z////9//3//P////3//f/8/////f/9//z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9///////+//3///////7//f///////v/9///////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7//f/9/////v/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ma3vx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gebqa"]
+resource_name = "surveillance_camera.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_gebqa")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q43u0"]
+_surfaces = [{
+"aabb": AABB(-0.125, 0.1875, 0.3125, 0.25, 0.125, 0.0625),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMABQAAAAQAAwAGAAIABgADAAUABAACAAYABQAHAAYABgAHAAQABAAHAAUA"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAPgAAQD4AAMA+AAAAPgAAoD4AAMA+AAAAPgAAoD4AAKA+AAAAvgAAoD4AAMA+AAAAPgAAQD4AAKA+AAAAvgAAQD4AAMA+AAAAvgAAoD4AAKA+AAAAvgAAQD4AAKA+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ft3vw"]
+resource_name = "cover"
+_surfaces = [{
+"aabb": AABB(-0.125, 0.1875, 0.3125, 0.25, 0.125, 0.0625),
+"attribute_data": PackedByteArray("AAAAPwAAgD0AAAA/AAAAAAAACD8AAAAAAAAIPwAAgD0AAAA/AACAPQAACD8AAIA9AAAIPwAAAD4AAAA/AAAAPgAAAD8AANA+AAAAPwAA4D4AAMA+AADgPgAAwD4AANA+AADAPgAA4D4AAAA/AADgPgAAAD8AAPA+AADAPgAA8D4AAMA+AAAgPgAAAD8AACA+AAAAPwAAYD4AAMA+AABgPgAAwD4AAJA+AADAPgAAYD4AAAA/AABgPgAAAD8AAJA+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_gebqa"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAPgAAQD4AAMA+AAAAPgAAoD4AAMA+AAAAPgAAoD4AAKA+AAAAPgAAQD4AAKA+AAAAvgAAoD4AAKA+AAAAvgAAoD4AAMA+AAAAvgAAQD4AAMA+AAAAvgAAQD4AAKA+AAAAPgAAoD4AAKA+AAAAPgAAoD4AAMA+AAAAvgAAoD4AAMA+AAAAvgAAoD4AAKA+AAAAvgAAQD4AAMA+AAAAPgAAQD4AAMA+AAAAPgAAQD4AAKA+AAAAvgAAQD4AAKA+AAAAvgAAoD4AAMA+AAAAPgAAoD4AAMA+AAAAPgAAQD4AAMA+AAAAvgAAQD4AAMA+AAAAPgAAQD4AAKA+AAAAPgAAoD4AAKA+AAAAvgAAoD4AAKA+AAAAvgAAQD4AAKA+////f/////////9//////////3//////////f/////8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9///////+//3///////7//f///////v/9///////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7//f/9/////v/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_q43u0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3oiku"]
+resource_name = "surveillance_camera.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_gebqa")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wijjs"]
+_surfaces = [{
+"aabb": AABB(-0.1246875, -0.125, 0, 0.249375, 0.125, 0.0625),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMABQAAAAQAAwAGAAIABgADAAUABAACAAYABQAHAAYABgAHAAQABAAHAAUA"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("KVz/PQAAAL4AAIA9KVz/PQAAAAAAAIA9KVz/PQAAAAAAAAAAKVz/vQAAAAAAAIA9KVz/PQAAAL4AAAAAKVz/vQAAAL4AAIA9KVz/vQAAAAAAAAAAKVz/vQAAAL4AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rhqmw"]
+resource_name = "cover_1"
+_surfaces = [{
+"aabb": AABB(-0.1246875, -0.125, 0, 0.249375, 0.125, 0.0625),
+"attribute_data": PackedByteArray("AAAAPwAAQD4AAAA/AAAAPgAACD8AAAA+AAAIPwAAQD4AAAA/AABAPgAACD8AAEA+AAAIPwAAgD4AAAA/AACAPgAAwD4AAPA+AADAPgAAAD8AAIA+AAAAPwAAgD4AAPA+AADAPgAA8D4AAAA/AADwPgAAAD8AAAA/AADAPgAAAD8AAMA+AACQPgAAAD8AAJA+AAAAPwAAsD4AAMA+AACwPgAAwD4AANA+AADAPgAAsD4AAAA/AACwPgAAAD8AANA+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_3oiku"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("KVz/PQAAAL4AAIA9KVz/PQAAAAAAAIA9KVz/PQAAAAAAAAAAKVz/PQAAAL4AAAAAKVz/vQAAAAAAAAAAKVz/vQAAAAAAAIA9KVz/vQAAAL4AAIA9KVz/vQAAAL4AAAAAKVz/PQAAAAAAAAAAKVz/PQAAAAAAAIA9KVz/vQAAAAAAAIA9KVz/vQAAAAAAAAAAKVz/vQAAAL4AAIA9KVz/PQAAAL4AAIA9KVz/PQAAAL4AAAAAKVz/vQAAAL4AAAAAKVz/vQAAAAAAAIA9KVz/PQAAAAAAAIA9KVz/PQAAAL4AAIA9KVz/vQAAAL4AAIA9KVz/PQAAAL4AAAAAKVz/PQAAAAAAAAAAKVz/vQAAAAAAAAAAKVz/vQAAAL4AAAAA////f/////////9//////////3//////////f/////8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9///////+//3///////7//f///////v/9///////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7//f/9/////v/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_wijjs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhqmw"]
+resource_name = "surveillance_camera.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_gebqa")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_blrvg"]
+_surfaces = [{
+"aabb": AABB(-0.09375, -0.03125, -0.09375, 0.1875, 0.03125, 0.1875),
+"format": 34359742465,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAgAEAAAAAQAFAAMABgADAAUABwABAAAABwAFAAEACAAAAAQABwAAAAgABAAJAAgACAAJAAoABQALAAYABwALAAUADAAGAAsABwAIAA0ACgANAAgACwAOAAwABwAOAAsADwAMAA4ABwANABAAEAANAAoABwAQAA4ACgAPABAADgAQAA8A"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 17,
+"vertex_data": PackedByteArray("tsOHPfMEtbwm8eA8JvHgPPMEtby2w4c92g4fPQAAAAAAAMA92g4fvQAAAAAAAMA9AADAPQAAAADaDh89JvHgvPMEtby2w4c9AADAvQAAAADaDh89AAAAAAAAAL0AAAAAtsOHPfMEtbwm8eC8AADAPQAAAADaDh+92g4fPQAAAAAAAMC9tsOHvfMEtbwm8eA8AADAvQAAAADaDh+9JvHgPPMEtby2w4e9tsOHvfMEtbwm8eC82g4fvQAAAAAAAMC9JvHgvPMEtby2w4e9")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ylowh"]
+resource_name = "lens"
+_surfaces = [{
+"aabb": AABB(-0.09375, -0.03125, -0.09375, 0.1875, 0.03125, 0.1875),
+"attribute_data": PackedByteArray("vsEHPRovOT81Xro7Gi85PwAAAAAAADA/hA0fPQAAMD/u62A8Gi85PwAAwCQAADA/7uvgPAAAMD++wQc9Gi85PzVeujsaLzk/AAAAAAAAMD+EDR89AAAwP+7rYDwaLzk/AADAJAAAMD/u6+A8AAAwP4QNHz0AADA/vsEHPRovOT81Xro7Gi85PwAAAAAAADA/7utgPBovOT8AAMAkAAAwP+7r4DwAADA/vsEHPRovOT81Xro7Gi85PwAAAAAAADA/hA0fPQAAMD/u62A8Gi85PwAAwCQAADA/7uvgPAAAMD++wQc9Gi85PzVeujsaLzk/AAAAAAAAMD+EDR89AAAwP+7rYDwaLzk/AADAJAAAMD/u6+A8AAAwP77BBz0aLzk/NV66OxovOT8AAAAAAAAwP4QNHz0AADA/7utgPBovOT8AAMAkAAAwP+7r4DwAADA/vsEHPRovOT81Xro7Gi85PwAAAAAAADA/hA0fPQAAMD/u62A8Gi85PwAAwCQAADA/7uvgPAAAMD++wQc9Gi85PzVeujsaLzk/AAAAAAAAMD+EDR89AAAwP+7rYDwaLzk/AADAJAAAMD/u6+A8AAAwPw=="),
+"format": 34359742487,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABwAIAAkACQAKAAcACwAMAA0ADgAPABAAEAARAA4AEgATABQAFQAWABcAFwAYABUAGQAaABsAHAAdAB4AHgAfABwAIAAhACIAIwAkACUAJQAmACMAJwAoACkAKgArACwALAAtACoALgAvADAAMQAyADMAMwA0ADEANQA2ADcA"),
+"material": SubResource("StandardMaterial3D_rhqmw"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 56,
+"vertex_data": PackedByteArray("tsOHPfMEtbwm8eA8JvHgPPMEtby2w4c92g4fPQAAAAAAAMA9AADAPQAAAADaDh89AAAAAAAAAL0AAAAAJvHgPPMEtby2w4c9tsOHPfMEtbwm8eA8tsOHPfMEtbwm8eC8tsOHPfMEtbwm8eA8AADAPQAAAADaDh89AADAPQAAAADaDh+9AAAAAAAAAL0AAAAAtsOHPfMEtbwm8eA8tsOHPfMEtbwm8eC82g4fPQAAAAAAAMC9JvHgPPMEtby2w4e9tsOHPfMEtbwm8eC8AADAPQAAAADaDh+9AAAAAAAAAL0AAAAAtsOHPfMEtbwm8eC8JvHgPPMEtby2w4e9JvHgvPMEtby2w4e9JvHgPPMEtby2w4e92g4fPQAAAAAAAMC92g4fvQAAAAAAAMC9AAAAAAAAAL0AAAAAJvHgPPMEtby2w4e9JvHgvPMEtby2w4e9tsOHvfMEtbwm8eC8JvHgvPMEtby2w4e92g4fvQAAAAAAAMC9AADAvQAAAADaDh+9AAAAAAAAAL0AAAAAJvHgvPMEtby2w4e9tsOHvfMEtbwm8eC8tsOHvfMEtbwm8eA8tsOHvfMEtbwm8eC8AADAvQAAAADaDh+9AADAvQAAAADaDh89AAAAAAAAAL0AAAAAtsOHvfMEtbwm8eC8tsOHvfMEtbwm8eA8JvHgvPMEtby2w4c9tsOHvfMEtbwm8eA8AADAvQAAAADaDh892g4fvQAAAAAAAMA9AAAAAAAAAL0AAAAAtsOHvfMEtbwm8eA8JvHgvPMEtby2w4c9JvHgPPMEtby2w4c9JvHgvPMEtby2w4c92g4fvQAAAAAAAMA92g4fPQAAAAAAAMA9AAAAAAAAAL0AAAAAJvHgvPMEtby2w4c9JvHgPPMEtby2w4c9EKIhRP///98QoiFE////3xCiIUT////fEKIhRP///990iukU////33SK6RT////fdIrpFP///98SuRM5/////xK5Ezn/////ErkTOf////8SuRM5/////4aPhw//////ho+HD/////+Gj4cP/////yHEECIAAP/fIcQQIgAA/98hxBAiAAD/3yHEECIAAP/f6JR0CgAA/9/olHQKAAD/3+iUdAoAAP/fErkAAAAA/78SuQAAAAD/vxK5AAAAAP+/ErkAAAAA/7+GjwAAAAD/v4aPAAAAAP+/ho8AAAAA/7/dOxAi/z//v907ECL/P/+/3TsQIv8//7/dOxAi/z//vxZrdAr/P/+/Fmt0Cv8//78Wa3QK/z//v+xGEzn/f/+/7EYTOf9//7/sRhM5/3//v+xGEzn/f/+/eHCHD/9//794cIcP/3//v3hwhw//f/+/7l0hRP+//7/uXSFE/7//v+5dIUT/v/+/7l0hRP+//7+KdekU/7//v4p16RT/v/+/inXpFP+//7//fxM5////v/9/Ezn///+//38TOf///7//fxM5////v/9/hw////+//3+HD////7//f4cP////vw==")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_blrvg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ylowh"]
+resource_name = "surveillance_camera.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_gebqa")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ida4y"]
+_surfaces = [{
+"aabb": AABB(-0.03125, 8.6736174e-19, -0.03125, 0.0625, 1e-05, 0.0625),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAvQAAgCEAAAC9AAAAPQAAgCEAAAC9AAAAPQAAgCEAAAA9AAAAvQAAgCEAAAA9")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jr0ys"]
+resource_name = "light"
+_surfaces = [{
+"aabb": AABB(-0.03125, 8.6736174e-19, -0.03125, 0.0625, 1e-05, 0.0625),
+"attribute_data": PackedByteArray("AACAPQAAMD8AAMA9AAAwPwAAwD0AADg/AACAPQAAOD8="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"material": SubResource("StandardMaterial3D_ylowh"),
+"name": "surveillance_camera.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAvQAAgCEAAAC9AAAAPQAAgCEAAAC9AAAAPQAAgCEAAAA9AAAAvQAAgCEAAAA9/3///////7//f///////v/9///////+//3///////78=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ida4y")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ft3vw"]
+radius = 8.0
+
+[node name="SurveillanceCamera" type="Node3D"]
+script = ExtResource("1_nxe8l")
+metadata/_custom_type_script = "uid://b4r7e0tqde4ou"
+
+[node name="Yaw" type="Node3D" parent="."]
+
+[node name="Pitch" type="Node3D" parent="Yaw"]
+
+[node name="surveillance_camera" parent="Yaw/Pitch" instance=ExtResource("2_umhgj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Yaw/Pitch/surveillance_camera/cam/perspective_point" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.125)
+
+[node name="body" parent="Yaw/Pitch/surveillance_camera/cam" index="1"]
+mesh = SubResource("ArrayMesh_3oiku")
+
+[node name="cover" parent="Yaw/Pitch/surveillance_camera/cam" index="2"]
+mesh = SubResource("ArrayMesh_ft3vw")
+
+[node name="cover_1" parent="Yaw/Pitch/surveillance_camera/cam" index="3"]
+mesh = SubResource("ArrayMesh_rhqmw")
+
+[node name="lens" parent="Yaw/Pitch/surveillance_camera/cam" index="4"]
+mesh = SubResource("ArrayMesh_ylowh")
+
+[node name="light" parent="Yaw/Pitch/surveillance_camera/cam" index="5"]
+mesh = SubResource("ArrayMesh_jr0ys")
+
+[node name="DetectionField" type="Area3D" parent="." groups=["Player"]]
+script = ExtResource("4_ft3vw")
+metadata/_custom_type_script = "uid://c1cd7cxbbyar1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionField"]
+shape = SubResource("SphereShape3D_ft3vw")
+
+[connection signal="body_entered" from="DetectionField" to="DetectionField" method="_on_body_entered"]
+[connection signal="body_exited" from="DetectionField" to="DetectionField" method="_on_body_exited"]
+
+[editable path="Yaw/Pitch/surveillance_camera"]

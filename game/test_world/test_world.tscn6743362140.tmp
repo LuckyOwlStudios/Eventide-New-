@@ -1,0 +1,215 @@
+[gd_scene load_steps=23 format=4 uid="uid://53v5rbcjbdtb"]
+
+[ext_resource type="PackedScene" uid="uid://bp32v6ogcppbl" path="res://scenes/player/player.tscn" id="1_2aut8"]
+[ext_resource type="Script" uid="uid://be7kf5efi17pp" path="res://game/test_world/test_world.gd" id="1_55wvt"]
+[ext_resource type="PackedScene" uid="uid://coswcnd7ey5ol" path="res://assets/models/object/surveillance_camera/wall_mount.fbx" id="3_anrdo"]
+[ext_resource type="Texture2D" uid="uid://bos6uf7gto4ih" path="res://assets/models/object/surveillance_camera/wall_mount_0.png" id="4_32fu4"]
+[ext_resource type="PackedScene" uid="uid://c4krg0vr86keh" path="res://scenes/objects/camera/surveillance_camera.tscn" id="4_rjnu2"]
+[ext_resource type="PackedScene" uid="uid://cs3f4k820y3ac" path="res://scenes/objects/medical_pack/medical_pack.tscn" id="6_32fu4"]
+[ext_resource type="PackedScene" uid="uid://d0b0shn6jorf0" path="res://scenes/objects/breaker_switch/breaker_switch.tscn" id="7_cvqpl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2aut8"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_55wvt"]
+sky_material = SubResource("ProceduralSkyMaterial_2aut8")
+
+[sub_resource type="Environment" id="Environment_x7bg2"]
+background_mode = 2
+sky = SubResource("Sky_55wvt")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_55wvt"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7bg2"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anrdo"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvqpl"]
+resource_name = "wall_mount.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_32fu4")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_h0npa"]
+_surfaces = [{
+"aabb": AABB(-0.1875, -0.25, -0.0625, 0.375, 0.5, 0.125),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMABQAAAAQAAwAGAAIABgADAAUABAACAAYABQAHAAYABgAHAAQABAAHAAUA"),
+"name": "wall_mount.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AABAPgAAgL4AAIA9AABAPgAAgD4AAIA9AABAPgAAgD4AAIC9AABAvgAAgD4AAIA9AABAPgAAgL4AAIC9AABAvgAAgL4AAIA9AABAvgAAgD4AAIC9AABAvgAAgL4AAIC9")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_mcig5"]
+resource_name = "mesh"
+_surfaces = [{
+"aabb": AABB(-0.1875, -0.25, -0.0625, 0.375, 0.5, 0.125),
+"attribute_data": PackedByteArray("AABAPgAAgD4AAEA+AAAAAAAAgD4AAAAAAACAPgAAgD4AAIA+AAAAAAAAoD4AAAAAAACgPgAAgD4AAIA+AACAPgAAoD4AAIA9AACgPgAAAAAAAAA/AAAAAAAAAD8AAIA9AAAAPwAAAD4AAKA+AAAAPgAAoD4AAIA9AAAAPwAAgD0AAAAAAACAPgAAQD4AAIA+AABAPgAAAD8AAAAAAAAAPwAAAAAAAIA+AAAAAAAAAAAAAEA+AAAAAAAAQD4AAIA+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_cvqpl"),
+"name": "wall_mount.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AABAPgAAgL4AAIA9AABAPgAAgD4AAIA9AABAPgAAgD4AAIC9AABAPgAAgL4AAIC9AABAvgAAgD4AAIC9AABAvgAAgD4AAIA9AABAvgAAgL4AAIA9AABAvgAAgL4AAIC9AABAPgAAgD4AAIC9AABAPgAAgD4AAIA9AABAvgAAgD4AAIA9AABAvgAAgD4AAIC9AABAvgAAgL4AAIA9AABAPgAAgL4AAIA9AABAPgAAgL4AAIC9AABAvgAAgL4AAIC9AABAvgAAgD4AAIA9AABAPgAAgD4AAIA9AABAPgAAgL4AAIA9AABAvgAAgL4AAIA9AABAPgAAgL4AAIC9AABAPgAAgD4AAIC9AABAvgAAgD4AAIC9AABAvgAAgL4AAIC9////f/////////9//////////3//////////f/////8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//f/9/////v/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_h0npa")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7nr5w"]
+resource_name = "wall_mount.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_32fu4")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bn0i0"]
+_surfaces = [{
+"aabb": AABB(-0.0625, -0.0625, -0.4375, 0.125, 0.125, 0.5),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMABQAAAAQAAwAGAAIABgADAAUABAACAAYABQAHAAYABgAHAAQABAAHAAUA"),
+"name": "wall_mount.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAPQAAgL0AAIA9AACAPQAAgD0AAIA9AACAPQAAgD0AAOC+AACAvQAAgD0AAIA9AACAPQAAgL0AAOC+AACAvQAAgL0AAIA9AACAvQAAgD0AAOC+AACAvQAAgL0AAOC+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_4kahg"]
+resource_name = "mesh_1"
+_surfaces = [{
+"aabb": AABB(-0.0625, -0.0625, -0.4375, 0.125, 0.125, 0.5),
+"attribute_data": PackedByteArray("AAAAPgAAAD8AAEA+AAAAPwAAQD4AAEA/AAAAPgAAQD8AAAA+AAAAPwAAAD4AAEA/AACAPQAAQD8AAIA9AAAAPwAAgD4AAAA/AACAPgAAQD8AAEA+AABAPwAAQD4AAAA/AAAAAAAAAD8AAIA9AAAAPwAAgD0AAEA/AAAAAAAAQD8AAOA+AABAPgAAAD8AAEA+AAAAPwAAgD4AAOA+AACAPgAAAAAAAIA/AAAAAAAAcD8AAIA9AABwPwAAgD0AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_7nr5w"),
+"name": "wall_mount.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAPQAAgL0AAIA9AACAPQAAgD0AAIA9AACAPQAAgD0AAOC+AACAPQAAgL0AAOC+AACAvQAAgD0AAOC+AACAvQAAgD0AAIA9AACAvQAAgL0AAIA9AACAvQAAgL0AAOC+AACAPQAAgD0AAOC+AACAPQAAgD0AAIA9AACAvQAAgD0AAIA9AACAvQAAgD0AAOC+AACAvQAAgL0AAIA9AACAPQAAgL0AAIA9AACAPQAAgL0AAOC+AACAvQAAgL0AAOC+AACAvQAAgD0AAIA9AACAPQAAgD0AAIA9AACAPQAAgL0AAIA9AACAvQAAgL0AAIA9AACAPQAAgL0AAOC+AACAPQAAgD0AAOC+AACAvQAAgD0AAOC+AACAvQAAgL0AAOC+////f/9///////9//3///////3//f///////f/9///8AAP9//3///wAA/3//f///AAD/f/9///8AAP9//3////9///////+//3///////7//f///////v/9///////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7//f/9/////v/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_bn0i0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjnu2"]
+resource_name = "wall_mount.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_32fu4")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7fb3d"]
+_surfaces = [{
+"aabb": AABB(-0.0625, -0.0625, -0.4375, 0.125, 0.375, 0.125),
+"format": 34359742465,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAgAEAAAAAAAFAAMABQAAAAQAAwAGAAIABgADAAUABAACAAYABQAHAAYABgAHAAQABAAHAAUA"),
+"name": "wall_mount.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAPQAAgL0AAKC+AACAPQAAoD4AAKC+AACAPQAAoD4AAOC+AACAvQAAoD4AAKC+AACAPQAAgL0AAOC+AACAvQAAgL0AAKC+AACAvQAAoD4AAOC+AACAvQAAgL0AAOC+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_32fu4"]
+resource_name = "mesh_2"
+_surfaces = [{
+"aabb": AABB(-0.0625, -0.0625, -0.4375, 0.125, 0.375, 0.125),
+"attribute_data": PackedByteArray("AABAPgAAcD8AAEA+AABAPwAAgD4AAEA/AACAPgAAcD8AAAA+AABAPwAAQD4AAEA/AABAPgAAcD8AAAA+AABwPwAAAD8AAKA+AAAAPwAAwD4AAOA+AADAPgAA4D4AAKA+AADgPgAAwD4AAAA/AADAPgAAAD8AAOA+AADgPgAA4D4AAAAAAABAPwAAgD0AAEA/AACAPQAAcD8AAAAAAABwPwAAgD0AAHA/AACAPQAAQD8AAAA+AABAPwAAAD4AAHA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_rjnu2"),
+"name": "wall_mount.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAPQAAgL0AAKC+AACAPQAAoD4AAKC+AACAPQAAoD4AAOC+AACAPQAAgL0AAOC+AACAvQAAoD4AAOC+AACAvQAAoD4AAKC+AACAvQAAgL0AAKC+AACAvQAAgL0AAOC+AACAPQAAoD4AAOC+AACAPQAAoD4AAKC+AACAvQAAoD4AAKC+AACAvQAAoD4AAOC+AACAvQAAgL0AAKC+AACAPQAAgL0AAKC+AACAPQAAgL0AAOC+AACAvQAAgL0AAOC+AACAvQAAoD4AAKC+AACAPQAAoD4AAKC+AACAPQAAgL0AAKC+AACAvQAAgL0AAKC+AACAPQAAgL0AAOC+AACAPQAAoD4AAOC+AACAvQAAoD4AAOC+AACAvQAAgL0AAOC+////f/////////9//////////3//////////f/////8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9///////+//3///////7//f///////v/9///////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7//f/9/////v/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_7fb3d")
+
+[node name="Test World" type="Node3D"]
+script = ExtResource("1_55wvt")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_x7bg2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="Player" parent="." instance=ExtResource("1_2aut8")]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5573478, 2.2356768, -5.764495)
+use_collision = true
+size = Vector3(4.510254, 4.809845, 5.3476563)
+material = SubResource("StandardMaterial3D_55wvt")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.554401, 0.5206275, 5.6147757)
+use_collision = true
+size = Vector3(5.4990234, 1.1385803, 5.3476563)
+material = SubResource("StandardMaterial3D_x7bg2")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.600212, 2.0387778, 5.1288137)
+use_collision = true
+size = Vector3(5.4990234, 4.174881, 5.3476563)
+material = SubResource("StandardMaterial3D_anrdo")
+
+[node name="wall_mount" parent="." instance=ExtResource("3_anrdo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8590255, 2.7250733, -3.626184)
+
+[node name="mesh" parent="wall_mount" index="0"]
+mesh = SubResource("ArrayMesh_mcig5")
+
+[node name="mesh_1" parent="wall_mount" index="1"]
+mesh = SubResource("ArrayMesh_4kahg")
+
+[node name="mesh_2" parent="wall_mount" index="2"]
+mesh = SubResource("ArrayMesh_32fu4")
+
+[node name="SurveillanceCamera" parent="." instance=ExtResource("4_rjnu2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3577645, 2.976369, -3.6317966)
+
+[node name="MedicalPack" parent="." instance=ExtResource("6_32fu4")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.7025373, 1.4252704, -2.9650316)
+
+[node name="BreakerSwitch" parent="." instance=ExtResource("7_cvqpl")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.5679016, 1.3194816, -3.020788)
+
+[editable path="wall_mount"]

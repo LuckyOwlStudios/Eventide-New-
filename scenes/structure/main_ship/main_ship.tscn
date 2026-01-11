@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://b58vl6p4gyedl"]
+
+[ext_resource type="Script" uid="uid://b5mai8rta5oio" path="res://scenes/structure/main_ship/main_ship.gd" id="1_iniy5"]
+[ext_resource type="Script" uid="uid://b045m1wa612et" path="res://components/power_container_component.gd" id="2_now3p"]
+
+[node name="MainShip" type="Node3D"]
+script = ExtResource("1_iniy5")
+metadata/_custom_type_script = "uid://bqtp6oynro71p"
+
+[node name="PowerContainerComponent" type="Node" parent="."]
+script = ExtResource("2_now3p")
+power_capacity = 10000.0
+metadata/_custom_type_script = "uid://b045m1wa612et"
