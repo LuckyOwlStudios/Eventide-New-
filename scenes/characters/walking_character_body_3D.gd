@@ -42,8 +42,10 @@ var down: Vector3
 var previous_step_trigger: float = 0.0  # Generic step trigger for all entities
 var sitting: bool
 
+@onready var step_audio_player: RaytracedAudioPlayer3D = $StepAudioPlayer
+
 func _enter_tree() -> void:
-	add_to_group("Character")
+	add_to_group("Characters")
 	
 func _ready() -> void:
 	# General Initiation

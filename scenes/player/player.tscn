@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bp32v6ogcppbl"]
+[gd_scene load_steps=15 format=3 uid="uid://bp32v6ogcppbl"]
 
 [ext_resource type="PackedScene" uid="uid://ba1efnwa2ab70" path="res://scenes/characters/walking_character.tscn" id="1_dovo2"]
 [ext_resource type="Script" uid="uid://ds2drx2y3kgf7" path="res://scenes/player/camera_effects.gd" id="2_dovo2"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cgcwa0a1wgaxn" path="res://components/mouse_input_component.gd" id="6_75vfm"]
 [ext_resource type="Script" uid="uid://bst2bi6xcrrb6" path="res://components/health_component.gd" id="8_qek5x"]
 [ext_resource type="Script" uid="uid://dvi4u34yg5umy" path="res://scenes/player/debugging.gd" id="10_h17s1"]
+[ext_resource type="PackedScene" uid="uid://bock4yu4j8vvj" path="res://scenes/ui/hud/hud.tscn" id="11_je7p5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gtgg"]
 albedo_texture = ExtResource("5_qek5x")
@@ -19,7 +20,7 @@ radius = 0.4
 height = 1.8
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p47bc"]
-radius = 0.4
+radius = 0.3
 height = 1.8
 
 [node name="Player" node_paths=PackedStringArray("health_component") groups=["Player"] instance=ExtResource("1_dovo2")]
@@ -27,11 +28,16 @@ script = ExtResource("2_gmlin")
 health_component = NodePath("HealthComponent")
 
 [node name="CameraEffects" type="Camera3D" parent="Yaw/Pitch" index="0" node_paths=PackedStringArray("player")]
+far = 8000.0
 script = ExtResource("2_dovo2")
 player = NodePath("../../..")
 metadata/_custom_type_script = "uid://ds2drx2y3kgf7"
 
-[node name="InteractionHandler" type="RayCast3D" parent="Yaw/Pitch/CameraEffects" index="0" node_paths=PackedStringArray("player")]
+[node name="SpotLight3D" type="SpotLight3D" parent="Yaw/Pitch/CameraEffects" index="0"]
+spot_range = 7.4455233
+spot_angle = 49.227886
+
+[node name="InteractionHandler" type="RayCast3D" parent="Yaw/Pitch/CameraEffects" index="1" node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -2, 0)
 collide_with_areas = true
@@ -106,19 +112,21 @@ skeleton = NodePath("../..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_p47bc")
 
-[node name="MovementComponent" type="Node" parent="." index="4" node_paths=PackedStringArray("character")]
+[node name="MovementComponent" type="Node" parent="." index="5" node_paths=PackedStringArray("character")]
 script = ExtResource("5_p47bc")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://d3w327n0sop6f"
 
-[node name="MouseInputComponent" type="Node" parent="." index="5" node_paths=PackedStringArray("character")]
+[node name="MouseInputComponent" type="Node" parent="." index="6" node_paths=PackedStringArray("character")]
 script = ExtResource("6_75vfm")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://cgcwa0a1wgaxn"
 
-[node name="HealthComponent" type="Node" parent="." index="6"]
+[node name="HealthComponent" type="Node" parent="." index="7"]
 script = ExtResource("8_qek5x")
 metadata/_custom_type_script = "uid://bst2bi6xcrrb6"
 
-[node name="Debugging" type="Node" parent="." index="7"]
+[node name="Debugging" type="Node" parent="." index="8"]
 script = ExtResource("10_h17s1")
+
+[node name="HUD" parent="." index="9" instance=ExtResource("11_je7p5")]

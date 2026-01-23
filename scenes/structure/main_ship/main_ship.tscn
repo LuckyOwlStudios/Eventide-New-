@@ -1,13 +1,24 @@
-[gd_scene load_steps=3 format=3 uid="uid://b58vl6p4gyedl"]
+[gd_scene load_steps=4 format=3 uid="uid://b58vl6p4gyedl"]
 
 [ext_resource type="Script" uid="uid://b5mai8rta5oio" path="res://scenes/structure/main_ship/main_ship.gd" id="1_iniy5"]
 [ext_resource type="Script" uid="uid://b045m1wa612et" path="res://components/power_container_component.gd" id="2_now3p"]
+[ext_resource type="PackedScene" uid="uid://bp32v6ogcppbl" path="res://scenes/player/player.tscn" id="3_i62nq"]
 
 [node name="MainShip" type="Node3D"]
 script = ExtResource("1_iniy5")
 metadata/_custom_type_script = "uid://bqtp6oynro71p"
 
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(10, 1, 10)
+
 [node name="PowerContainerComponent" type="Node" parent="."]
 script = ExtResource("2_now3p")
 power_capacity = 10000.0
 metadata/_custom_type_script = "uid://b045m1wa612et"
+
+[node name="Rooms" type="Node3D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_i62nq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0033330917, 4.7683716e-07, 0.04064226)

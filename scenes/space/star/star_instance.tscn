@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://5wyeq6mxa6fa"]
+
+[ext_resource type="Script" uid="uid://vfmnuvuxncmj" path="res://game/main/star/star_instance.gd" id="1_ymfdt"]
+[ext_resource type="Texture2D" uid="uid://cnxsui8ju7wtf" path="res://assets/textures/star/star.jpg" id="2_qx3wi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cwotr"]
+albedo_texture = ExtResource("2_qx3wi")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+emission_texture = ExtResource("2_qx3wi")
+
+[sub_resource type="SphereMesh" id="SphereMesh_qx3wi"]
+material = SubResource("StandardMaterial3D_cwotr")
+radius = 1000.0
+height = 2000.0
+
+[node name="StarInstance" type="DirectionalLight3D"]
+transform = Transform3D(-0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, -0.7071067, 0, 0, 0)
+script = ExtResource("1_ymfdt")
+metadata/_custom_type_script = "uid://vfmnuvuxncmj"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5000)
+mesh = SubResource("SphereMesh_qx3wi")

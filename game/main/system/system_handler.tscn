@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://dfnpqxps7t5xp"]
+
+[ext_resource type="Script" uid="uid://de5k5r64o88bj" path="res://game/main/system/system_handler.gd" id="1_5gjw5"]
+[ext_resource type="Texture2D" uid="uid://4ns5i6tbjwlt" path="res://assets/textures/sky_box/panorama6.jpg" id="2_hfv2f"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hfv2f"]
+panorama = ExtResource("2_hfv2f")
+
+[sub_resource type="Sky" id="Sky_7n0ta"]
+sky_material = SubResource("PanoramaSkyMaterial_hfv2f")
+
+[sub_resource type="Environment" id="Environment_xrmn3"]
+background_mode = 2
+sky = SubResource("Sky_7n0ta")
+ambient_light_color = Color(1, 1, 1, 1)
+glow_enabled = true
+glow_blend_mode = 1
+adjustment_enabled = true
+adjustment_saturation = 1.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_5gjw5"]
+
+[node name="SystemHandler" type="Node3D"]
+script = ExtResource("1_5gjw5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xrmn3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+mesh = SubResource("SphereMesh_5gjw5")
+
+[node name="Background" type="Node3D" parent="."]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0, 0, 0)

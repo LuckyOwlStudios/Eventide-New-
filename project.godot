@@ -11,14 +11,19 @@ config_version=5
 [application]
 
 config/name="Eventide"
-run/main_scene="uid://53v5rbcjbdtb"
+run/main_scene="uid://bc53nke72xb2m"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+EventHandler="*res://game/util/singtons/event_handler.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=2
 
 [editor_plugins]
 
@@ -27,6 +32,8 @@ enabled=PackedStringArray("res://addons/raytraced_audio/plugin.cfg")
 [global_group]
 
 Player=""
+Satellites="Any object in space that isn't a part of the main ship"
+Characters="all characters in the game"
 
 [gui]
 

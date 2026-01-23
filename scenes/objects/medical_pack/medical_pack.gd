@@ -1,4 +1,4 @@
-class_name MedicalPack 
+class_name MedicalPack
 extends Node3D
 
 @onready var interactable_object: InteractableObject = $InteractableObject

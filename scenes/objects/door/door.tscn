@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://ctp0dt01tofn4"]
+
+[ext_resource type="Script" uid="uid://bsb48li611rwv" path="res://scenes/objects/door/door.gd" id="1_vijyo"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://scenes/objects/interactable_object.gd" id="2_nrveb"]
+[ext_resource type="PackedScene" uid="uid://cpdbn8v73iq0t" path="res://assets/models/object/door/metal_door.fbx" id="3_vijyo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vijyo"]
+size = Vector3(1, 2, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nrveb"]
+size = Vector3(1, 2, 0.125)
+
+[node name="Door" type="Node3D" node_paths=PackedStringArray("rotation_point")]
+script = ExtResource("1_vijyo")
+rotation_point = NodePath("metal_door/group")
+metadata/_custom_type_script = "uid://bsb48li611rwv"
+
+[node name="metal_door" parent="." instance=ExtResource("3_vijyo")]
+
+[node name="InteractableObject" type="Area3D" parent="metal_door/group" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4375, 0, 0)
+script = ExtResource("2_nrveb")
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="metal_door/group/InteractableObject"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_vijyo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="metal_door/group" index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4375, 1, 0)
+shape = SubResource("BoxShape3D_nrveb")
+
+[editable path="metal_door"]

@@ -18,6 +18,9 @@ func _process_node(node):
 		if mesh_instance.mesh != null:
 			mesh_instance.mesh = mesh_instance.mesh.duplicate()
 			
+			var reflective: bool = mesh_instance.name.contains("_reflective")
+			var double_sided: bool = mesh_instance.name.contains("plane")
+			
 			# Process each surface material
 			for i in range(mesh_instance.mesh.get_surface_count()):
 				var material = mesh_instance.mesh.surface_get_material(i)
@@ -30,6 +33,8 @@ func _process_node(node):
 					# Set texture filtering to nearest for all texture parameters
 					if material is StandardMaterial3D:
 						material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+						material.roughness = 0 if reflective else 1
+						material.cull_mode = BaseMaterial3D.CULL_DISABLED if double_sided else BaseMaterial3D.CULL_BACK
 	
 	# Recursively process children
 	for child in node.get_children():

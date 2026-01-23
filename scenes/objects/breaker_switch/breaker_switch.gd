@@ -1,3 +1,4 @@
+## Used to manually toggle the power state of the room they belong to.
 class_name BreakerSwitch 
 extends Node3D
 
@@ -26,7 +27,7 @@ func update_lever_rotation() -> void:
 func use(_player: Player):
 	on = !on
 	if room:
-		room.breaker_state = on
+		room.breaker_switch_used.emit()
 
 @warning_ignore("unused_parameter")
 func prompt(player: Player) -> String:

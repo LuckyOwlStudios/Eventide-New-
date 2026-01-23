@@ -1,28 +1,32 @@
-[gd_scene load_steps=14 format=3 uid="uid://53v5rbcjbdtb"]
+[gd_scene load_steps=17 format=3 uid="uid://53v5rbcjbdtb"]
 
 [ext_resource type="PackedScene" uid="uid://bp32v6ogcppbl" path="res://scenes/player/player.tscn" id="1_2aut8"]
 [ext_resource type="Script" uid="uid://be7kf5efi17pp" path="res://game/test_world/test_world.gd" id="1_55wvt"]
+[ext_resource type="Texture2D" uid="uid://4ns5i6tbjwlt" path="res://assets/textures/sky_box/panorama6.jpg" id="2_7nr5w"]
 [ext_resource type="PackedScene" uid="uid://coswcnd7ey5ol" path="res://assets/models/object/surveillance_camera/wall_mount.fbx" id="3_anrdo"]
 [ext_resource type="PackedScene" uid="uid://c4krg0vr86keh" path="res://scenes/objects/camera/surveillance_camera.tscn" id="4_rjnu2"]
 [ext_resource type="PackedScene" uid="uid://cs3f4k820y3ac" path="res://scenes/objects/medical_pack/medical_pack.tscn" id="6_32fu4"]
 [ext_resource type="PackedScene" uid="uid://d0b0shn6jorf0" path="res://scenes/objects/breaker_switch/breaker_switch.tscn" id="7_cvqpl"]
+[ext_resource type="PackedScene" uid="uid://ctp0dt01tofn4" path="res://scenes/objects/door/door.tscn" id="8_7nr5w"]
 [ext_resource type="PackedScene" uid="uid://c464e76c4i8g5" path="res://scenes/structure/room/sample_room.tscn" id="8_mcig5"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2aut8"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7nr5w"]
+sky_cover = ExtResource("2_7nr5w")
 
-[sub_resource type="Sky" id="Sky_55wvt"]
-sky_material = SubResource("ProceduralSkyMaterial_2aut8")
+[sub_resource type="Sky" id="Sky_smhw5"]
+sky_material = SubResource("ProceduralSkyMaterial_7nr5w")
 
 [sub_resource type="Environment" id="Environment_x7bg2"]
 background_mode = 2
-sky = SubResource("Sky_55wvt")
+sky = SubResource("Sky_smhw5")
 tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_55wvt"]
 albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvqpl"]
+albedo_color = Color(0.043039158, 0.04303915, 0.04303915, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7bg2"]
 albedo_color = Color(0, 1, 0, 1)
@@ -37,7 +41,18 @@ script = ExtResource("1_55wvt")
 environment = SubResource("Environment_x7bg2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.8660254, -0.43301278, 0.24999999, -0.12940957, -0.28884846, -0.9485883, 0.482963, -0.85385394, 0.19411413, 0, 0, 0)
+transform = Transform3D(0.96592575, 0.12940952, -0.22414385, 0, 0.8660254, 0.5, 0.258819, -0.4829629, 0.8365162, 0, 0, 0)
+light_color = Color(1, 0.6060298, 0.40735847, 1)
+shadow_enabled = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.96592575, -0.12940952, 0.22414385, 0, 0.8660254, 0.5, -0.258819, -0.4829629, 0.8365162, 0, 0, 0)
+light_color = Color(0.20392157, 0.60784316, 0.73333335, 1)
+shadow_enabled = true
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.63521594, 0.7723346, 0, -0.77233464, 0.6352159, 0, 0, 0)
+light_color = Color(1, 1, 0, 1)
 shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
@@ -52,6 +67,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5573478, 2.2356768, -5.764
 use_collision = true
 size = Vector3(4.510254, 4.809845, 5.3476563)
 material = SubResource("StandardMaterial3D_55wvt")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.557348, 4.500746, -7.2372727)
+use_collision = true
+size = Vector3(6.8303223, 1, 6.866211)
+material = SubResource("StandardMaterial3D_cvqpl")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.554401, 0.5206275, 5.6147757)
@@ -75,7 +96,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.7
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.596066, 1.5, -3.022)
 
 [node name="Room" parent="." instance=ExtResource("8_mcig5")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.532, 0.001, -7.289)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9, 0.001, -7)
 
 [node name="wall_mount" parent="." instance=ExtResource("3_anrdo")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8743212, 2.7206845, -3.635439)
@@ -85,3 +106,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.2
 
 [node name="wall_mount2" parent="." instance=ExtResource("3_anrdo")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.8743212, 2.7206845, -7.635439)
+
+[node name="Door" parent="." instance=ExtResource("8_7nr5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -4)
+
+[node name="Door2" parent="." instance=ExtResource("8_7nr5w")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -4)

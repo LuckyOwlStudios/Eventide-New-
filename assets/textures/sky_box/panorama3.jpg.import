@@ -2,23 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://imq1pl7v82ay"
-path="res://.godot/imported/surveillance_camera_0.png-ab96614b01a03d918e3a5db3aa571160.ctex"
+uid="uid://deyuwgk8tyrdo"
+path.s3tc="res://.godot/imported/panorama3.jpg-94e86fc91598aad7489cec134501a3f5.s3tc.ctex"
 metadata={
-"vram_texture": false
-}
-generator_parameters={
-"md5": "ef581bf39e8f661563db95c9c05341bd"
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/models/object/surveillance_camera/surveillance_camera_0.png"
-dest_files=["res://.godot/imported/surveillance_camera_0.png-ab96614b01a03d918e3a5db3aa571160.ctex"]
+source_file="res://assets/textures/sky_box/panorama3.jpg"
+dest_files=["res://.godot/imported/panorama3.jpg-94e86fc91598aad7489cec134501a3f5.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="System" load_steps=4 format=3 uid="uid://clnyybq76wmkd"]
+
+[ext_resource type="Script" uid="uid://bxw0g6w8emvl0" path="res://game/util/star_system/system.gd" id="1_occ23"]
+[ext_resource type="Script" uid="uid://cpn6b7u3kt8fg" path="res://game/util/star_system/star/star.gd" id="2_8glpo"]
+[ext_resource type="Resource" uid="uid://c6pl1vxuq55bk" path="res://game/util/star_system/star/types/dying_star.tres" id="3_povxo"]
+
+[resource]
+script = ExtResource("1_occ23")
+name = "Dying Star"
+minimum_jump_count = 3
+temperature = 1
+stars = Array[ExtResource("2_8glpo")]([ExtResource("3_povxo")])
+metadata/_custom_type_script = "uid://bxw0g6w8emvl0"
