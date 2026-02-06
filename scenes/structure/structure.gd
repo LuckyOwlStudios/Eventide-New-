@@ -20,13 +20,7 @@ enum STRUCTURE_TYPE {
 # Whether this facility is powered.
 var powered: bool
 
-@onready var power_container_component: PowerContainerComponent
-
-func get_power_level() -> float:
-	return power_container_component.power_level
-
-func get_power_capacity() -> float:
-	return power_container_component.power_capacity
+@export var power_container_component: EnergyContainer
 
 #region Setup
 func _notification(what: int) -> void:

@@ -13,6 +13,7 @@ size = Vector3(6, 4, 6)
 data = PackedVector3Array(3, 4, -3, 3, 4, 3, 3, 0, 3, 3, 0, 3, 3, 0, -3, 3, 4, -3, -3, 0, 3, -3, 4, 3, -3, 4, -3, -3, 4, -3, -3, 0, -3, -3, 0, 3, -3, 4, 3, 3, 4, 3, 3, 4, -3, 3, 4, -3, -3, 4, -3, -3, 4, 3, 3, 0, 3, 3, 4, 3, -3, 4, 3, -3, 4, 3, -3, 0, 3, 3, 0, 3, 0.625, 0, -3, 3, 0, -3, 3, 0, 3, 3, 0, 3, -3, 0, 3, 0.625, 0, -3, -3, 0, 3, -0.625, 0, -3, 0.625, 0, -3, -0.625, 0, -3, -3, 0, 3, -3, 0, -3)
 
 [node name="Room" type="Area3D"]
+collision_layer = 0
 script = ExtResource("1_wn0kg")
 room_name = "Test Room"
 metadata/_custom_type_script = "uid://dryxujfychbgv"

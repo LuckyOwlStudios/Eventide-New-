@@ -1,5 +1,6 @@
 ## A component that handles object stamina, consumption, and exhaustion behavior.
-class_name StaminaComponent extends AttributableComponent
+class_name StaminaComponent 
+extends AttributableComponent
 
 ## Emitted when stamina reaches 0!
 signal exhausted
@@ -51,9 +52,6 @@ func _ready() -> void:
 		health_component = possible_health_component
 
 func _physics_process(delta: float) -> void:
-	if debug:
-		print("Consuming: ", is_consuming, " Rate: ", current_consumption_rate, " Time: ", consumption_time)
-	
 	# Handle continuous stamina consumption
 	if is_consuming and current_consumption_rate > 0:
 		decrease_stamina(current_consumption_rate * delta)
@@ -120,13 +118,6 @@ func recalculate_attributes():
 	stamina_regen_rate = AttributeModifier.calculate_attribute_value(attributes, ATTRIBUTE_TARGET.REGENERATION, base_stamina_regen_rate)
 	
 	attributes_updated.emit()
-	
-	if debug:
-		print("Stamina Attributes recalculated:")
-		print("  Max Stamina: ", max_stamina, " (base: ", base_max_stamina, ")")
-		print("  Regen Rate: ", stamina_regen_rate, " (", stamina_regen_rate * 100, "% per second, base: ", base_stamina_regen_rate * 100, "%)")
-		var time_to_full = 1.0 / stamina_regen_rate if stamina_regen_rate > 0 else 0
-		print("  Time to full regen: ", time_to_full, " seconds")
 
 ## Start continuous stamina consumption at the given rate per second
 func start_consuming_stamina(rate: float = base_consumption_rate) -> void:
@@ -191,3 +182,10 @@ func increase_regen_rate(id: String, percentage: float):
 		AttributeModifier.OPERATION_TYPE.ADD_MULTIPLIED_TOTAL, 
 		id)
 # Now regens at 30% per second (3.33 seconds to full)
+
+## This is needed, for things like [ProgressBarComponent] to read it
+func get_value() -> float:
+	return stamina
+## This is needed, for things like [ProgressBarComponent] to read it
+func get_max_value() -> float:
+	return max_stamina

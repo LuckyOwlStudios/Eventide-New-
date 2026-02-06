@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://iux3uqneaoyl"]
+
+[ext_resource type="PackedScene" uid="uid://x0700sj8kfhm" path="res://assets/models/main_ship/parts/blast_door.blend" id="1_3b755"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://scenes/objects/interactable_object.gd" id="1_uvs7e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uvs7e"]
+size = Vector3(10, 6, 1.25)
+
+[node name="BlastDoor" type="Node3D" unique_id=1921123002]
+
+[node name="InteractableObject" type="Area3D" parent="." unique_id=1319062168]
+script = ExtResource("1_uvs7e")
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject" unique_id=1089608299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_uvs7e")
+
+[node name="blast_door" parent="." unique_id=606377783 instance=ExtResource("1_3b755")]
+
+[node name="blast_door2" parent="." unique_id=452698967 instance=ExtResource("1_3b755")]
+transform = Transform3D(-1, -8.7422784e-08, 8.742278e-08, 8.742278e-08, -1, -8.742278e-08, -8.7422784e-08, 8.742277e-08, -1, 0, 6, 0)

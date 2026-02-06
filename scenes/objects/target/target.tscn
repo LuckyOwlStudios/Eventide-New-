@@ -1,0 +1,165 @@
+[gd_scene load_steps=9 format=3 uid="uid://bv4axs55v53rx"]
+
+[ext_resource type="Script" uid="uid://dh3avgcsk4jbb" path="res://scenes/objects/target/target.gd" id="1_bj1a7"]
+[ext_resource type="Script" uid="uid://cfa88ll8jnqvh" path="res://components/damage/hurtbox_3D.gd" id="1_wpilh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_favqd"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bj1a7"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bj1a7"]
+height = 0.125
+
+[sub_resource type="Animation" id="Animation_bj1a7"]
+length = 0.25
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot Point:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-1.5707964, 0, 0, 0.041666668, 0.2617994, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot Point:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.041666668, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot Point:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.041666668, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+
+[sub_resource type="Animation" id="Animation_wpilh"]
+resource_name = "hit"
+length = 0.25
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot Point:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1.5707964, -0.16666667, 0.2617994, 0, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot Point:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot Point:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bj1a7"]
+_data = {
+&"RESET": SubResource("Animation_bj1a7"),
+&"hit": SubResource("Animation_wpilh")
+}
+
+[node name="Target" type="Node3D"]
+script = ExtResource("1_bj1a7")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, 0)
+size = Vector3(1, 0.125, 0.5)
+
+[node name="Pivot Point" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.125, 0)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+radius = 0.125
+height = 0.75
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(1, -3.5527137e-15, -4.371139e-08, -4.371139e-08, -8.742278e-08, -1, -1.9106855e-15, 1, -8.742278e-08, 2.7319611e-08, 0.625, 0.12500003)
+height = 0.125
+material = SubResource("StandardMaterial3D_favqd")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(1, -3.5527137e-15, -4.371139e-08, -4.371139e-08, -8.742278e-08, -1, -1.9106855e-15, 1, -8.742278e-08, 2.7319611e-08, 0.625, 0.1337116)
+radius = 0.3
+height = 0.125
+material = SubResource("StandardMaterial3D_favqd")
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(1, -3.5527137e-15, -4.371139e-08, -4.371139e-08, -8.742278e-08, -1, -1.9106855e-15, 1, -8.742278e-08, 2.7319611e-08, 0.625, 0.14234427)
+radius = 0.1
+height = 0.125
+material = SubResource("StandardMaterial3D_favqd")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(1, -3.5527137e-15, -4.371139e-08, -4.371139e-08, -8.742278e-08, -1, -1.9106855e-15, 1, -8.742278e-08, 2.7319611e-08, 0.625, 0.13117331)
+radius = 0.4
+height = 0.125
+material = SubResource("StandardMaterial3D_bj1a7")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(1, -3.5527137e-15, -4.371139e-08, -4.371139e-08, -8.742278e-08, -1, -1.9106855e-15, 1, -8.742278e-08, 2.7319611e-08, 0.625, 0.13901263)
+radius = 0.2
+height = 0.125
+material = SubResource("StandardMaterial3D_bj1a7")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Pivot Point"]
+transform = Transform3D(1, 4.3711392e-08, -3.5527137e-15, -4.3711385e-08, 1, -4.3711392e-08, 1.6420283e-15, 4.371139e-08, 1, 1.5025766e-08, 0.34375, 1.4901161e-08)
+radius = 0.125
+height = 0.6875
+
+[node name="HurtBox3D" type="Area3D" parent="Pivot Point"]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 0, 0, 0)
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("1_wpilh")
+metadata/_custom_type_script = "uid://cfa88ll8jnqvh"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot Point/HurtBox3D"]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 1, -4.371139e-08, 4.371139e-08, -4.371139e-08, 4.3710706e-08, 1, 0.125, 0, -0.625)
+shape = SubResource("CylinderShape3D_bj1a7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_bj1a7")
+}
+autoplay = "RESET"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="HurtBox3D" type="Area3D" parent="."]
+script = ExtResource("1_wpilh")
+metadata/_custom_type_script = "uid://cfa88ll8jnqvh"

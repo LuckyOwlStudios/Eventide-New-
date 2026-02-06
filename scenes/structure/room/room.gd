@@ -18,8 +18,12 @@ signal lost_power
 ## A signal that is executed by BreakerSwitches
 signal breaker_switch_used()
 
-## The structure in which this room belongs to
-@onready var host_structure: Structure
+## If the room has power
+enum POWER_STATE {
+	ON,
+	EMERGENCY,
+	OFF
+}
 
 ## The name of the room
 @export var room_name : String = "Room"
@@ -27,18 +31,22 @@ signal breaker_switch_used()
 @export var power_requirement: float
 ## All the doors that are connected to this room that lead to other rooms!
 @export var connected_doors: Array[StructureDoor]
-## If the room has power
-enum POWER_STATE {
-	ON,
-	EMERGENCY,
-	OFF
-}
-var power_state: POWER_STATE
 ## The breaker switch for this room
 @export var breaker_switches: Array[BreakerSwitch]
+
 var final_breaker_state: bool
+var power_state: POWER_STATE
+
+## The structure in which this room belongs to
+@onready var host_structure: Structure
 
 func _ready() -> void:
+	
+	set_collision_layer_value(1, false)
+	
+	set_collision_mask_value(1, false)
+	set_collision_mask_value(2, true)
+	
 	if get_parent().get_parent() is Node3D:
 		var possible_structure: Node3D = get_parent().get_parent()
 		if possible_structure is Structure:
@@ -132,9 +140,7 @@ func is_emergency() -> bool:
 	return power_state == POWER_STATE.EMERGENCY
 
 func can_structure_power_room() -> bool:
-	var structure_power_level: float = host_structure.get_power_level()
-	return structure_power_level >= power_requirement
+	return true
 
 func structure_has_power() -> bool:
-	var structure_power_level: float = host_structure.get_power_level()
-	return structure_power_level > 0
+	return true

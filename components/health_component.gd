@@ -1,11 +1,11 @@
 ## A component that handles object health, damage, and death/destroy behavior.
 class_name HealthComponent extends AttributableComponent
 
-## Emitted when the object is healed/repaired
-signal health_increased(amount: int)
+## Emitted when the health value changes (current_value, previous_value, change_amount)
+signal value_changed(current_value: float, previous_value: float, change_amount: float)
 
-## Emitted when the object is hurt/damaged
-signal health_decreased(amount: int)
+## Emitted when the max health value changes (current_max, previous_max, change_amount)
+signal max_value_changed(current_max: float, previous_max: float, change_amount: float)
 
 ## Emitted when the health component reaches 0 health!
 signal discard
@@ -18,20 +18,25 @@ signal immunity_ended
 
 ## The max health of this object
 @export var invincible: bool = false
+## The maximum health of the object
 @export var base_max_health: float = 100.0
-@export var base_health_regeneration: float = 0.0  # Base regen per second (normally 0)
-@export_range(0.0, 1.0) var hurt_percentage: float = .25 # The percentage in which the object is considered very damaged. of max_health that can be regenerated
+## The base regeneration per second (normally 0) this object has.
+@export var base_health_regeneration: float = 0.0
+## The percentage in which the object is considered very damaged
+@export_range(0.0, 1.0) var hurt_percentage: float = .25
 var health_regeneration: float = 0.0  # Current regen per second after modifiers
-var max_health: float = base_max_health
-var health: float = max_health
+var max_health: float = base_max_health # Current max health of the object
+var health: float = max_health # Current health of the object
 
-@export_category("Immunity Frames")
-@export var immunity_frames_enabled: bool = true # Whether immunity frames are enabled
-@export var base_immunity_duration: float = 1.0 # Base duration of immunity after taking damage (in seconds)
+@export_group("Immunity Frames")
+## Whether immunity frames are enabled
+@export var immunity_frames_enabled: bool = true
+## Base duration of immunity after taking damage (in seconds)
+@export var base_immunity_duration: float = 1.0
 var immunity_duration: float = base_immunity_duration
 var immunity_timer: float = 0.0  # Tracks immunity frames
 
-@export_category("Passive Regeneration")
+@export_group("Passive Regeneration")
 ## Whether the object should regenerate passively
 @export var passive_regen: bool = true
 ## How long after taking damage does regen begin (in seconds)
@@ -97,9 +102,11 @@ func _input(_event: InputEvent) -> void:
 
 func increase_health(amount: float) -> void:
 	if invincible: return
+	var previous_health: float = health
 	health += amount
 	health = min(health, max_health)
-	health_increased.emit(int(amount))
+	var change_amount: float = health - previous_health
+	value_changed.emit(health, previous_health, change_amount)
 
 # Force: If we should ignore the immunity frames on the player
 func decrease_health(amount: float, force: bool = false) -> void:
@@ -111,7 +118,7 @@ func decrease_health(amount: float, force: bool = false) -> void:
 	# Set hurt time to prevent immediate regen
 	hurt_time = max_time_before_health_regen
 	health -= amount
-	health_decreased.emit(int(amount))
+	value_changed.emit(amount)
 	
 	# Start immunity frames if enabled and we're not dead
 	if immunity_frames_enabled and health > 0:
@@ -145,30 +152,6 @@ func recalculate_attributes():
 		print("  Max Health: ", max_health, " (base: ", base_max_health, ")")
 		print("  Health Regeneration: ", health_regeneration, " (base: ", base_health_regeneration, ")")
 		print("  Immunity Duration: ", immunity_duration, " (base: ", base_immunity_duration, ")")
-
-## Get debug info about current attributes
-func get_debug_info() -> String:
-	var info = "=== Health Component Status ===\n"
-	info += "Base Max Health: " + str(base_max_health) + "\n"
-	info += "Current Max Health: " + str(max_health) + "\n"
-	info += "Current Health: " + str(health) + "\n"
-	info += "Base Health Regeneration: " + str(base_health_regeneration) + "\n"
-	info += "Current Health Regeneration: " + str(health_regeneration) + "\n"
-	info += "Base Immunity Duration: " + str(base_immunity_duration) + "\n"
-	info += "Current Immunity Duration: " + str(immunity_duration) + "\n"
-	info += "Base Regen Interval: " + str(base_health_regen_interval) + "\n"
-	info += "Current Regen Interval: " + str(health_regen_interval) + "\n\n"
-	
-	# Create enum name mapping for readable debug output
-	var enum_names = {
-		ATTRIBUTE_TARGET.MAX_HEALTH: "MAX_HEALTH",
-		ATTRIBUTE_TARGET.REGENERATION: "REGENERATION", 
-		ATTRIBUTE_TARGET.IMMUNITY_FRAME: "IMMUNITY_FRAME"
-	}
-	
-	info += AttributeModifier.get_attributes_debug_info(self, enum_names)
-	return info
-
 #endregion
 
 #region Immunity Frame Functions
@@ -202,8 +185,11 @@ func is_full_health() -> bool:
 func get_health_percentage() -> float:
 	return health / max_health if max_health > 0 else 0.0
 
+func get_health() -> float:
+	return value
+
 func get_max_health() -> float:
-	return max_health
+	return max_value
 
 func get_base_max_health() -> float:
 	return base_max_health
@@ -214,4 +200,5 @@ func get_health_regeneration() -> float:
 
 func is_very_hurt():
 	return get_health_percentage() <= hurt_percentage
+
 #endregion

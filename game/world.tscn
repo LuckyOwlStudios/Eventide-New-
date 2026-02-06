@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bc53nke72xb2m"]
+
+[ext_resource type="Script" uid="uid://2ced2q6am56i" path="res://game/world.gd" id="1_jx5iw"]
+[ext_resource type="Script" uid="uid://bjpmu5sklv5h8" path="res://addons/raytraced_audio/raytraced_audio_listener.gd" id="2_0q2ew"]
+[ext_resource type="Script" uid="uid://buhmjy2flotst" path="res://components/float_containers/cosmic_meter_container.gd" id="2_vdfrx"]
+[ext_resource type="PackedScene" uid="uid://b58vl6p4gyedl" path="res://scenes/structure/main_ship/main_ship.tscn" id="3_ulp80"]
+[ext_resource type="PackedScene" uid="uid://dfnpqxps7t5xp" path="res://scenes/system/system_handler.tscn" id="4_ofidv"]
+[ext_resource type="PackedScene" uid="uid://bp32v6ogcppbl" path="res://scenes/player/player.tscn" id="5_vdfrx"]
+[ext_resource type="Script" uid="uid://cb4c8sbxijqkj" path="res://game/jump_handler.gd" id="6_fhh06"]
+[ext_resource type="AudioStream" uid="uid://dgh1xjigrnbtu" path="res://assets/sounds/warp/warp_drive_spooling.ogg" id="7_m4twg"]
+
+[sub_resource type="Animation" id="Animation_m4twg"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_0q2ew"]
+resource_name = "exit_jump"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("JumpHandler")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finalize_exit"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_fhh06"]
+resource_name = "jump"
+length = 15.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("JumpHandler")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finalize_initialization"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m4twg"]
+_data = {
+&"RESET": SubResource("Animation_m4twg"),
+&"exit_jump": SubResource("Animation_0q2ew"),
+&"initiate_jump": SubResource("Animation_fhh06")
+}
+
+[node name="World" type="Node3D" unique_id=2013843414]
+script = ExtResource("1_jx5iw")
+metadata/_custom_type_script = "uid://2ced2q6am56i"
+
+[node name="RaytracedAudioListener" type="AudioListener3D" parent="." unique_id=1113435231]
+doppler_tracking = 2
+script = ExtResource("2_0q2ew")
+metadata/_custom_type_script = "uid://bjpmu5sklv5h8"
+
+[node name="CosmicMeterContainer" type="Node" parent="." unique_id=324440461]
+script = ExtResource("2_vdfrx")
+_base_max_value = 1200.0
+metadata/_custom_type_script = "uid://buhmjy2flotst"
+
+[node name="JumpHandler" type="AnimationPlayer" parent="." unique_id=1700632968]
+libraries/ = SubResource("AnimationLibrary_m4twg")
+script = ExtResource("6_fhh06")
+metadata/_custom_type_script = "uid://cb4c8sbxijqkj"
+
+[node name="LoopAudioStreamPlayer" type="AudioStreamPlayer" parent="JumpHandler" unique_id=496722957]
+stream = ExtResource("7_m4twg")
+volume_db = 2.0
+
+[node name="Timer" type="Timer" parent="JumpHandler" unique_id=1083381409]
+one_shot = true
+
+[node name="SystemHandler" parent="." unique_id=953840086 instance=ExtResource("4_ofidv")]
+transform = Transform3D(-0.8660253, -0.12940952, 0.482963, 2.2626681e-08, 0.96592593, 0.25881907, -0.5000001, 0.22414389, -0.8365163, 0, 0, 0)
+
+[node name="MainShip" parent="." unique_id=95792660 instance=ExtResource("3_ulp80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002058506, -0.0043582916, 5.9127808e-05)
+
+[node name="Player" parent="." unique_id=1348101718 instance=ExtResource("5_vdfrx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.125, 0)

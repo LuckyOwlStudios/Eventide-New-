@@ -2,7 +2,5 @@
 class_name MainShip 
 extends Structure
 
-
-
-func new_ship():
-	pass
+func _ready() -> void:
+	type = STRUCTURE_TYPE.MAIN_SHIP

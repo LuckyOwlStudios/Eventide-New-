@@ -1,4 +1,4 @@
-## This class is responsible for handling player interaction with the environment!
+## This class is responsible for handling player interaction with the environment! Scans for [InteractableObject]
 class_name InteractionHandler extends RayCast3D
 
 @export var player: Player
@@ -19,6 +19,9 @@ var state: STATE = STATE.NONE
 func _ready() -> void:
 	reset()
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	
+	set_collision_mask_value(1, false)
+	set_collision_mask_value(3, true)
 
 func _input(_event: InputEvent) -> void:
 	if is_colliding():

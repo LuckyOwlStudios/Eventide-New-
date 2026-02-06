@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtoqtuad1ca3s"]
+
+[ext_resource type="Script" uid="uid://ciffb1iilrakj" path="res://scenes/item/dropped_item.gd" id="1_nphnu"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://scenes/objects/interactable_object.gd" id="2_f7xvb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7xvb"]
+size = Vector3(0.5, 0.25, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kovhf"]
+radius = 0.34855697
+
+[node name="DroppedItem" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_nphnu")
+metadata/_custom_type_script = "uid://ciffb1iilrakj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_f7xvb")
+
+[node name="InteractableObject" type="Area3D" parent="."]
+script = ExtResource("2_f7xvb")
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject"]
+shape = SubResource("SphereShape3D_kovhf")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+size = Vector3(0.5, 0.125, 0.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -0.062355667, 0, 0.062298466)
+size = Vector3(0.4000244, 0.083984375, 0.63482666)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(0.7071068, 0, -0.70710695, 0, 1, 0, 0.70710695, 0, 0.7071068, -0.017015904, 0.041430116, 0.060058106)
+size = Vector3(0.17578125, 0.083984375, 0.63482666)

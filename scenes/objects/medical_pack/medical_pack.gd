@@ -24,17 +24,20 @@ func prompt(player: Player) -> String:
 		return "No Power"
 	
 	# Handle health states
-	if player.health_component.is_full_health():
-		return "FULL ON HEALTH"
+	if player.has_health():
+		if player.get_health().is_full():
+			return "FULL ON HEALTH"
+		else:
+			return "HEAL"
 	else:
-		return "HEAL"
+		return "NULL"
 
 func can_use(player: Player) -> bool:
-	return !player.health_component.is_full_health()
+	return !player.get_health().is_full()
 
 func use(player: Player):
 	# This will only be called if the player can use it
-	player.health_component.increase_health(100)
+	player.get_health().set_full()
 	#player.heal_overlay_component._heal_effect()
 	pack.hide()
 

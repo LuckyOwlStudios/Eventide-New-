@@ -1,0 +1,229 @@
+[gd_scene load_steps=26 format=3 uid="uid://bp32v6ogcppbl"]
+
+[ext_resource type="PackedScene" uid="uid://ba1efnwa2ab70" path="res://scenes/characters/walking_character.tscn" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://ds2drx2y3kgf7" path="res://scenes/player/camera_effects.gd" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://bst34bciivckn" path="res://scenes/player/player.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://ht70tvjbbvsa" path="res://scenes/player/interaction_handler.gd" id="3_gmlin"]
+[ext_resource type="Texture2D" uid="uid://eua1cyifhgbg" path="res://assets/textures/gui/hud/crosshairs/interact.png" id="5_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://bd4sa43ajcr3u" path="res://assets/4258752618148123634.jpg" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://cgcwa0a1wgaxn" path="res://components/movement/mouse_input_component.gd" id="6_75vfm"]
+[ext_resource type="Script" uid="uid://cj3hd7n1315ul" path="res://components/orientation_component.gd" id="12_fm80t"]
+[ext_resource type="Script" uid="uid://d3w327n0sop6f" path="res://components/movement/player_controlled_walking_controller.gd" id="12_gx1jg"]
+[ext_resource type="Script" uid="uid://cgewm4birxe4o" path="res://components/stamina_component.gd" id="12_ugbui"]
+[ext_resource type="Script" uid="uid://bw4fokmeemmps" path="res://components/inventory/inventory.gd" id="13_gx1jg"]
+[ext_resource type="Script" uid="uid://di88wv5jsbkku" path="res://components/inventory/slots/slot.gd" id="14_fcs02"]
+[ext_resource type="Resource" uid="uid://bwt3tkvwffn7k" path="res://components/inventory/itemstack/types/empty.tres" id="15_fcs02"]
+[ext_resource type="Script" uid="uid://du4ed2opqf1ka" path="res://components/ui/progress_bar_component.gd" id="15_myrg7"]
+[ext_resource type="Script" uid="uid://lurix5o752mt" path="res://components/test/health_container.gd" id="16_myrg7"]
+
+[sub_resource type="Animation" id="Animation_fm80t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yaw/Pitch/CameraEffects:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [75.0]
+}
+
+[sub_resource type="Animation" id="Animation_je7p5"]
+resource_name = "warp"
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yaw/Pitch/CameraEffects:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.875, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [75.0, 15.0, 75.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gx1jg"]
+_data = {
+&"RESET": SubResource("Animation_fm80t"),
+&"warp": SubResource("Animation_je7p5")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gtgg"]
+albedo_texture = ExtResource("5_qek5x")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p47bc"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p47bc"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="Resource" id="Resource_fcs02"]
+script = ExtResource("14_fcs02")
+metadata/_custom_type_script = "uid://di88wv5jsbkku"
+
+[sub_resource type="Resource" id="Resource_myrg7"]
+script = ExtResource("14_fcs02")
+metadata/_custom_type_script = "uid://di88wv5jsbkku"
+
+[sub_resource type="Resource" id="Resource_kvlxm"]
+script = ExtResource("14_fcs02")
+metadata/_custom_type_script = "uid://di88wv5jsbkku"
+
+[sub_resource type="Resource" id="Resource_uf5tr"]
+script = ExtResource("14_fcs02")
+metadata/_custom_type_script = "uid://di88wv5jsbkku"
+
+[node name="Player" node_paths=PackedStringArray("health_container", "inventory_component") groups=["Player"] instance=ExtResource("1_dovo2")]
+script = ExtResource("2_gmlin")
+health_container = NodePath("HealthContainer")
+inventory_component = NodePath("InventoryComponent")
+
+[node name="CameraEffects" type="Camera3D" parent="Yaw/Pitch" index="0" node_paths=PackedStringArray("player")]
+far = 8000.0
+script = ExtResource("2_dovo2")
+player = NodePath("../../..")
+metadata/_custom_type_script = "uid://ds2drx2y3kgf7"
+
+[node name="CameraAnimationPlayer" type="AnimationPlayer" parent="Yaw/Pitch/CameraEffects" index="0"]
+root_node = NodePath("../../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_gx1jg")
+}
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Yaw/Pitch/CameraEffects" index="1"]
+spot_range = 7.4455233
+spot_angle = 49.227886
+
+[node name="InteractionHandler" type="RayCast3D" parent="Yaw/Pitch/CameraEffects" index="2" node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -2, 0)
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("3_gmlin")
+player = NodePath("../../../..")
+metadata/_custom_type_script = "uid://ht70tvjbbvsa"
+
+[node name="FullScreen" type="Control" parent="Yaw/Pitch/CameraEffects/InteractionHandler" index="0"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="Control" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen" index="0"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen/Center" index="0"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_5gtgg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen/Center" index="1"]
+layout_mode = 0
+offset_left = -110.0
+offset_top = 94.0
+offset_right = 150.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "E TO INTERACT"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Yaw" index="1"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -0.7, 0)
+material_override = SubResource("StandardMaterial3D_5gtgg")
+mesh = SubResource("CapsuleMesh_p47bc")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_p47bc")
+
+[node name="PlayerControlledWalkingController" type="Node" parent="." index="5" node_paths=PackedStringArray("character")]
+script = ExtResource("12_gx1jg")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://d3w327n0sop6f"
+
+[node name="MouseInputComponent" type="Node" parent="." index="6" node_paths=PackedStringArray("character")]
+script = ExtResource("6_75vfm")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://cgcwa0a1wgaxn"
+
+[node name="OrientationComponent" type="Node" parent="." index="7"]
+script = ExtResource("12_fm80t")
+metadata/_custom_type_script = "uid://cj3hd7n1315ul"
+
+[node name="StaminaComponent" type="Node" parent="." index="8"]
+script = ExtResource("12_ugbui")
+metadata/_custom_type_script = "uid://cgewm4birxe4o"
+
+[node name="InventoryComponent" type="Node" parent="." index="9"]
+script = ExtResource("13_gx1jg")
+inventory = Array[ExtResource("14_fcs02")]([SubResource("Resource_fcs02"), SubResource("Resource_myrg7"), SubResource("Resource_kvlxm"), SubResource("Resource_uf5tr")])
+metadata/_custom_type_script = "uid://bw4fokmeemmps"
+
+[node name="HUD" type="Control" parent="." index="10"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ProgressBarComponent" type="ProgressBar" parent="HUD" index="0" node_paths=PackedStringArray("container_component")]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 48.0
+offset_right = 400.0
+offset_bottom = 72.0
+grow_horizontal = 2
+script = ExtResource("15_myrg7")
+container_component = NodePath("../../HealthContainer")
+metadata/_custom_type_script = "uid://du4ed2opqf1ka"
+
+[node name="HealthContainer" type="Node" parent="." index="11"]
+script = ExtResource("16_myrg7")
+invincible = true
+metadata/_custom_type_script = "uid://lurix5o752mt"

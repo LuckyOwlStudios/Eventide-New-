@@ -19,7 +19,7 @@ func _enter_tree() -> void:
 	var possible_room: Node3D = get_parent()
 	if possible_room is Room:
 		room = possible_room as Room
-	else:
+	elif not debug:
 		push_warning(self, " didn't find the room it belongs to!")
 	
 	if room:

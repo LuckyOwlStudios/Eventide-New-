@@ -1,6 +1,8 @@
-class_name InteractableObject extends Area3D
+class_name InteractableObject
+extends Area3D
 
-@export var prompt_text: String = "" 
+@export var prompt_text: String = ""
+@export var show_cooldown: bool = false
 @export var cooldown_time: float = 0.0  # Set to 0 for no cooldown
 
 signal interacted(player: Player)
@@ -13,28 +15,19 @@ var is_on_cooldown: bool = false
 var cooldown_timer: float = 0.0
 
 # Power/cooldown control variable
-var can_do_cooldown: bool = true:
-	set(value):
-		var old_value = can_do_cooldown
-		can_do_cooldown = value
-		
-		# If we lost the ability to cooldown while on cooldown, stop it
-		if old_value and not value and is_on_cooldown:
-			stop_cooldown()
-		
-		# If we regained the ability to cooldown and we were interrupted, restart
-		elif not old_value and value and cooldown_timer > 0 and not is_on_cooldown:
-			resume_cooldown()
+var can_do_cooldown: bool = true
 
 # Callbacks for custom interaction checks and prompts
 var can_interact_callback: Callable
 var custom_prompt_callback: Callable
 
-# Internal timer reference for cleanup
-var _cooldown_tween: Tween
-
 func _ready() -> void:
 	add_to_group("Interactable")
+	
+	set_collision_layer_value(1, false)
+	set_collision_layer_value(3, true)
+	
+	set_collision_mask_value(1, false)
 
 func _process(delta: float) -> void:
 	# Only process cooldown timer if we can do cooldown
@@ -47,7 +40,7 @@ func _process(delta: float) -> void:
 
 func prompt(player: Player) -> String:
 	if is_on_cooldown:
-		if can_do_cooldown:
+		if can_do_cooldown and show_cooldown:
 			return "Cooldown: %.1fs" % cooldown_timer
 		else:
 			return "No Power - Cooldown Paused"
@@ -100,10 +93,6 @@ func stop_cooldown():
 	can_interact = true
 	cooldown_timer = 0.0  # Reset the timer completely
 	cooldown_stopped.emit()
-	
-	# Clean up any existing tween
-	if _cooldown_tween:
-		_cooldown_tween.kill()
 
 func finish_cooldown():
 	"""Finish cooldown normally"""
@@ -122,11 +111,6 @@ func set_can_interact_callback(callback: Callable):
 # Method to set the custom prompt callback
 func set_prompt_callback(callback: Callable):
 	custom_prompt_callback = callback
-
-# Utility methods for power management
-func set_power_state(has_power: bool):
-	"""Convenience method to set power state"""
-	can_do_cooldown = has_power
 
 func get_cooldown_progress() -> float:
 	"""Returns cooldown progress as a value between 0 and 1"""

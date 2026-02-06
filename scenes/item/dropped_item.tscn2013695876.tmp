@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dtoqtuad1ca3s"]
+
+[ext_resource type="Script" uid="uid://ciffb1iilrakj" path="res://scenes/item/dropped_item.gd" id="1_nphnu"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://scenes/objects/interactable_object.gd" id="2_f7xvb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7xvb"]
+size = Vector3(0.5, 0.125, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kovhf"]
+radius = 0.34855697
+
+[node name="DroppedItem" type="RigidBody3D"]
+can_sleep = false
+script = ExtResource("1_nphnu")
+metadata/_custom_type_script = "uid://ciffb1iilrakj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_f7xvb")
+
+[node name="InteractableObject" type="Area3D" parent="."]
+script = ExtResource("2_f7xvb")
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject"]
+shape = SubResource("SphereShape3D_kovhf")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+size = Vector3(0.5, 0.125, 0.5)

@@ -8,3 +8,6 @@ signal attributes_updated
 
 @export_category("Attributes")
 @export var attributes: Dictionary[String, AttributeModifier] = {} # All of the attributes this HealthComponent contains
+
+@export var value: float
+@export var max_value: float

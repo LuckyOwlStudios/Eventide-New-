@@ -1,20 +1,35 @@
+## This is for any character in the game that walks
 class_name WalkingCharacterBody3D
 extends AdvancedCharacterBody3D
 
-@export var walk_speed: float = 5.0;
-@export var jump_power: float = 5.2
-var sprint_speed: float = 7.0
-var sneak_speed: float = 2.0
-var crouch_speed: float = 3.0
-var crawl_speed: float = 1.0
+enum MOVEMENT_TYPE {
+	STANDING, # When the character is just standing
+	WALKING, # When the character is walking
+	SPRINTING, # When the character is sprinting
+	CROUCHING, # When the character is crouched down
+	STROLLING, # When the character is walking slowly
+	SNEAKING # When the character is crouched down and walking slowly
+}
+
+# Movement Variables
+@export var walk_speed: float = 4.0
+@export var jump_power: float = 6.0
+@export var sprint_speed_modifier: float = 1.5
+@export var crouch_speed_modifier: float = 0.5
+var movement_dir: Vector3
 var speed: float  # This will be calculated dynamically
+var movement_type: MOVEMENT_TYPE = MOVEMENT_TYPE.STANDING;
+var was_in_air : bool = false;
+var max_fall_speed: float = 0.0
+var fall_damage_threhold: float = 10.0; # This will determine how the character is moving in this handler
+var previous_step_trigger: float = 0.0  # Generic step trigger for all entities
 
 # Collision Variables
-@onready var collision_shape: CollisionShape3D = $CollisionShape3D
-@export var width: float = 1 # Width of the character's Hitbox
-@export var height: float = 2 # Height of the character's Hitbox
+## Width of the character's Hitbox
+@export var width: float = .4
+## Height of the character's Hitbox
+@export var height: float = 1.9
 var head_height: float
-var crouching_offset: float = 0.6 # offset 
 
 # Stair variables
 @onready var step_ahead_ray_cast: RayCast3D = $StepAheadRayCast
@@ -23,31 +38,19 @@ var crouching_offset: float = 0.6 # offset
 var snapped_to_stairs_last_frame: bool = false
 var last_frame_was_on_floor = -INF
 
-# Movement Variables
-enum MOVEMENT_TYPE {
-	STANDING,
-	WALKING,
-	SPRINTING,
-	STROLLING,
-	CROUCHING,
-	SNEAKING,
-}
-
-var movement_type: MOVEMENT_TYPE = MOVEMENT_TYPE.STANDING;
-var was_in_air : bool = false;
-var max_fall_speed: float = 0.0
-var fall_damage_threhold: float = 10.0; # This will determine how the character is moving in this handler
-var up: Vector3
-var down: Vector3
-var previous_step_trigger: float = 0.0  # Generic step trigger for all entities
-var sitting: bool
-
 @onready var step_audio_player: RaytracedAudioPlayer3D = $StepAudioPlayer
+
+# A Dictionary used to store predicates that determine if this character can run.
+# Other nodes will use the 
+var _can_move_predicates: Dictionary[int, String]
+var _can_run_predicates: Dictionary[int, String]
+var _can_jump_predicates: Dictionary[int, String]
 
 func _enter_tree() -> void:
 	add_to_group("Characters")
 	
 func _ready() -> void:
+	super._ready()
 	# General Initiation
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
@@ -60,28 +63,36 @@ func _ready() -> void:
 	collision_shape.get_shape().set("height", height)
 	step_ahead_ray_cast.target_position.y = -(max_step_height  + 0.05)
 	step_below_ray_cast.target_position.y = -(max_step_height  + 0.25)
+	
+	if _health_container:
+		get_health().entered_injured_state.connect(_add_injured_predicate)
+		get_health().exited_injured_state.connect(_remove_injured_predicate)
 
-@warning_ignore("unused_parameter")
-func _process(delta: float) -> void:
-	pass
-	#if step_sound_detector_ray_cast.is_colliding() and step_sound_detector_ray_cast.get_collider() is AdvancedStaticBody3D:
-		#var object: AdvancedStaticBody3D = step_sound_detector_ray_cast.get_collider()
-		#step_sound = MaterialHandler.sound_library.get(object.surface_sound, MaterialHandler.STEP_DIRT)
-	#else:
-		#step_sound = MaterialHandler.STEP_DIRT
+func _add_injured_predicate():
+	add_can_run_predicate(get_health().get_instance_id(), "Too injured")
+	add_can_jump_predicate(get_health().get_instance_id(), "Too injured")
+
+func _remove_injured_predicate():
+	remove_can_run_predicate(get_health().get_instance_id())
+	remove_can_jump_predicate(get_health().get_instance_id())
+
+func jump():
+	if can_jump():
+		velocity += up * jump_power - velocity.project(up)
+
+var was_very_hurt: bool = false
 
 func _physics_process(delta: float) -> void:
 	# Update speed based on current movement type and modifiers
-	if sitting:
-		return
 	handle_gravity(delta)
-	if is_on_floor(): 
-		last_frame_was_on_floor = Engine.get_physics_frames()
-		_play_step_sound(delta)
-	if movement_type == MOVEMENT_TYPE.CROUCHING:
-		yaw.position.y = lerp(yaw.position.y, head_height - crouching_offset, delta * 10.0)
+	if is_crouching() or is_sneaking():
+		yaw.position.y = lerp(yaw.position.y, head_height / 2, delta * 10.0)
+		collision_shape.get_shape().set("height", height / 2)
+		collision_shape.position.y = 0.5
 	else:
 		yaw.position.y = lerp(yaw.position.y, head_height, delta * 10.0)
+		collision_shape.get_shape().set("height", height)
+		collision_shape.position.y = 1.0
 	
 	if not _snap_up_stairs_check(delta):
 		move_and_slide()
@@ -91,17 +102,15 @@ func _physics_process(delta: float) -> void:
 func handle_gravity(delta: float) -> void:
 	var gravity = get_gravity()
 	if gravity.length() > 0:
-		down = gravity.normalized()
-		up = -down
+		up = -gravity.normalized()
 	else:
-		down = -transform.basis.y
-		up = -down
+		up = global_transform.basis.y
 
-	self.up_direction = up
+	up_direction = up
 
 	if !is_on_floor():
 		velocity += gravity * delta
-		var fall_speed = velocity.dot(down)
+		var fall_speed = velocity.dot(-up)
 		if fall_speed > max_fall_speed:
 			max_fall_speed = fall_speed
 
@@ -110,32 +119,16 @@ func handle_gravity(delta: float) -> void:
 		max_fall_speed = 0.0  # Reset
 	was_in_air = !is_on_floor()
 
-@warning_ignore("unused_parameter")
-func _play_step_sound(delta: float) -> void:
-	pass
-	## Get step trigger value - for Player this comes from camera bobbing, 
-	## for other entities it could be different
-	#var step_trigger = get_step_trigger(delta)
-	#
-	## Play step sound at the peak of the trigger on either side
-	#if (previous_step_trigger > 0 and step_trigger <= 0) or (previous_step_trigger < 0 and step_trigger >= 0):
-		#step_audio_streamer.stream = step_sound
-		#step_audio_streamer.play()
-	#previous_step_trigger = step_trigger
-
 # Virtual method that each entity type can override
 func get_step_trigger(delta: float) -> float:
 	return sin(delta * 3.0 * velocity.length())
 
 func on_landed(fall_velocity: float) -> void:
-	if fall_velocity < 1.5: return;
-	#step_audio_streamer.stream = step_sound
-	#step_audio_streamer.play()
+	if fall_velocity < 1.5: 
+		return
 	if fall_velocity > fall_damage_threhold:
-		var health_component: HealthComponent = find_child("HealthComponent")
-		if (health_component != null):
-			health_component.decrease_health(int(fall_velocity), true);
-			#player_hud._hurt_effect(int(fall_velocity))
+		if has_health():
+			get_health().decrease_health(fall_velocity, false)
 
 func is_surface_too_steep(normal: Vector3) -> bool:
 	return normal.angle_to(up_direction) > self.floor_max_angle
@@ -197,20 +190,92 @@ func _snap_up_stairs_check(delta) -> bool:
 			return true
 	return false
 
-# Is multiplayer authority checks if THIS player instance is controlled by THIS client!
+## Whether or not this character can move
 func can_move() -> bool:
-	return not sitting
+	return _can_move_predicates.is_empty() and not is_sitting()
 
+## Add a reason this character can't move
+func add_can_move_predicate(unique_id: int, reason: String):
+	_can_move_predicates.set(unique_id, reason)
+
+## Remove the reason this character couldn't move
+func remove_can_move_predicate(unique_id: int):
+	_can_move_predicates.erase(unique_id)
+
+## Whether or not this character can sprint
+func can_boost() -> bool:
+	# If any predicate returns true (blocking condition), can't boost
+	return _can_run_predicates.is_empty() and on_floor() and not is_sitting() and has_stamina() and get_stamina().can_consume(1)
+
+## Add a reason this character can't run
+func add_can_run_predicate(unique_id: int, reason: String):
+	_can_run_predicates.set(unique_id, reason)
+
+## Remove the reason this character couldn't run
+func remove_can_run_predicate(unique_id: int):
+	_can_run_predicates.erase(unique_id)
+
+## Whether or not this character can jump
 func can_jump() -> bool:
-	return true
+	return _can_jump_predicates.is_empty() and on_floor()
 
-func sits_down() -> void:
-	sitting = true
-	disable_mode = CollisionObject3D.DISABLE_MODE_MAKE_STATIC
+## Add a reason this character can't jump
+func add_can_jump_predicate(unique_id: int, reason: String):
+	_can_jump_predicates.set(unique_id, reason)
 
-func stand_up() -> void:
-	sitting = false
-	disable_mode = CollisionObject3D.DISABLE_MODE_REMOVE
+## Remove the reason this character couldn't jump
+func remove_can_jump_predicate(unique_id: int):
+	_can_jump_predicates.erase(unique_id)
 
+## If this character is on the floor
 func on_floor() -> bool:
 	return is_on_floor()  or snapped_to_stairs_last_frame
+
+## If this character is standing still
+func is_standing() -> bool:
+	return movement_type == MOVEMENT_TYPE.STANDING
+
+## If this character is standing walking
+func is_walking() -> bool:
+	return movement_type == MOVEMENT_TYPE.WALKING
+
+## If this character is standing sprinting
+func is_sprinting() -> bool:
+	return movement_type == MOVEMENT_TYPE.SPRINTING
+
+## If this character is standing crouching
+func is_crouching() -> bool:
+	return movement_type == MOVEMENT_TYPE.CROUCHING
+
+## If this character is walking slow
+func is_strolling() -> bool:
+	return movement_type == MOVEMENT_TYPE.STROLLING
+
+## If this character is crouched and walking slow
+func is_sneaking() -> bool:
+	return movement_type == MOVEMENT_TYPE.SNEAKING
+
+func set_standing() -> void:
+	movement_type = MOVEMENT_TYPE.STANDING
+	speed = walk_speed
+
+func set_walking() -> void:
+	movement_type = MOVEMENT_TYPE.WALKING
+	speed = walk_speed
+
+func set_sprinting() -> void:
+	movement_type = MOVEMENT_TYPE.SPRINTING
+	speed = walk_speed * sprint_speed_modifier
+
+func set_crouching():
+	movement_type = MOVEMENT_TYPE.CROUCHING
+	speed = walk_speed * crouch_speed_modifier
+
+func set_strolling():
+	movement_type = MOVEMENT_TYPE.STROLLING
+	speed = walk_speed * 0.5
+
+## Sneaking is when a character is crouched down and walking slowly
+func set_sneaking() -> void:
+	movement_type = MOVEMENT_TYPE.SNEAKING
+	speed = walk_speed * 0.25

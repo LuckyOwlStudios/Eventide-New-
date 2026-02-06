@@ -45,17 +45,19 @@ var shake_offset: Vector3 = Vector3.ZERO
 var original_camera_position: Vector3 = Vector3.ZERO
 
 # Optional integration with other components
-var health_component: HealthComponent
-var movement_component: MovementComponent
+var health_component: HealthContainer
+
+@onready var camera_animation_player: AnimationPlayer = $CameraAnimationPlayer
 
 func _ready() -> void:
-	var possible_health_component = player.get_node("HealthComponent")
+	var possible_health_component = player.get_node("HealthContainer")
 	if possible_health_component:
-		health_component = possible_health_component as HealthComponent
+		health_component = possible_health_component as HealthContainer
 	
-	var possible_movement_component = player.get_node("MovementComponent")
-	if possible_movement_component:
-		movement_component = possible_movement_component as MovementComponent
+	EventHandler.ship_jump_begins.connect(_jump_effect)
+
+func _jump_effect():
+	camera_animation_player.play("warp")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -121,13 +123,12 @@ func _process_camera_tilt(delta: float) -> void:
 	# === INJURY TILT ===
 	var is_very_hurt = false
 	if health_component:
-		is_very_hurt = health_component.is_very_hurt()
-	
+		is_very_hurt = health_component.is_injured()
 	var target_injury_tilt = injury_tilt_degrees if is_very_hurt else 0.0
 	current_injury_tilt = lerp(current_injury_tilt, target_injury_tilt, delta * injury_tilt_speed)
 	
 	# Get movement direction and vertical velocity
-	var move_dir = movement_component.input_dir.normalized()
+	var move_dir = player.movement_dir.normalized()
 	var is_on_floor = player.is_on_floor()
 	var fall_velocity = player.velocity.y
 	

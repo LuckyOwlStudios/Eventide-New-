@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="StarSystem" load_steps=3 format=3 uid="uid://dy7cummk5i16h"]
-
-[ext_resource type="Script" uid="uid://bxw0g6w8emvl0" path="res://game/util/star_system/system.gd" id="1_yu2bq"]
-[ext_resource type="Script" uid="uid://cpn6b7u3kt8fg" path="res://game/util/star_system/star/star.gd" id="2_x7gme"]
-
-[resource]
-script = ExtResource("1_yu2bq")
-metadata/_custom_type_script = "uid://bxw0g6w8emvl0"
