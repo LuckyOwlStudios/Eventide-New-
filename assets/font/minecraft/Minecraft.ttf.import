@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dwsitltdk8t85"
-path="res://.godot/imported/Minecraft.ttf-276d87adc2d2523b3199dd892c600483.fontdata"
+path="res://.godot/imported/Minecraft.ttf-44392ae37a89eb41ec85dfbf2bcf279a.fontdata"
 
 [deps]
 
-source_file="res://assets/font/minecraft/Minecraft.ttf"
-dest_files=["res://.godot/imported/Minecraft.ttf-276d87adc2d2523b3199dd892c600483.fontdata"]
+source_file="res://Assets/font/minecraft/Minecraft.ttf"
+dest_files=["res://.godot/imported/Minecraft.ttf-44392ae37a89eb41ec85dfbf2bcf279a.fontdata"]
 
 [params]
 

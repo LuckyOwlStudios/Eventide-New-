@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="System" format=3 uid="uid://bqj7trcyxluh7"]
 
-[ext_resource type="Texture2D" uid="uid://4ns5i6tbjwlt" path="res://assets/textures/sky_box/panorama6.jpg" id="1_5q0u0"]
-[ext_resource type="Script" uid="uid://clho42dk7u2e4" path="res://resources/system/system.gd" id="1_8pldk"]
-[ext_resource type="Script" uid="uid://cpn6b7u3kt8fg" path="res://resources/star/star.gd" id="2_5q0u0"]
-[ext_resource type="Resource" uid="uid://d3tvntdi1aftg" path="res://resources/star/types/simple_star.tres" id="4_5q0u0"]
+[ext_resource type="Texture2D" uid="uid://4ns5i6tbjwlt" path="res://Assets/textures/sky_box/panorama6.jpg" id="1_5q0u0"]
+[ext_resource type="Script" uid="uid://clho42dk7u2e4" path="res://Resources/system/system.gd" id="1_8pldk"]
+[ext_resource type="Script" uid="uid://cpn6b7u3kt8fg" path="res://Resources/star/star.gd" id="2_5q0u0"]
+[ext_resource type="Resource" uid="uid://d3tvntdi1aftg" path="res://Resources/star/types/simple_star.tres" id="4_5q0u0"]
 
 [resource]
 script = ExtResource("1_8pldk")

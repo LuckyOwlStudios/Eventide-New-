@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cgvcbil168tk7"
-path="res://.godot/imported/ceiling_grate.fbx-f51410d1314f05efd91e965018dabb71.scn"
+path="res://.godot/imported/ceiling_grate.fbx-0352c8289e776480160f34a520f12c7c.scn"
 
 [deps]
 
-source_file="res://assets/models/object/room_parts/ceiling_grate/ceiling_grate.fbx"
-dest_files=["res://.godot/imported/ceiling_grate.fbx-f51410d1314f05efd91e965018dabb71.scn"]
+source_file="res://Assets/models/object/room_parts/ceiling_grate/ceiling_grate.fbx"
+dest_files=["res://.godot/imported/ceiling_grate.fbx-0352c8289e776480160f34a520f12c7c.scn"]
 
 [params]
 

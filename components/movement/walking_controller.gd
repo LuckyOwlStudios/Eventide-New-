@@ -23,17 +23,16 @@ func _physics_process(delta: float) -> void:
 
 func handle_energy_consumption(_delta: float) -> void:
 	if character.has_stamina():
-		var stamina_container: StaminaContainer = character.get_stamina()
+		var stamina: StaminaAttribute = character.get_stamina()
 		var should_consume = character.movement_type == character.MOVEMENT_TYPE.SPRINTING and character.movement_dir != Vector3.ZERO
 		
 		# Only add attribute if we should consume and we're not already consuming
 		if should_consume and not _is_sprint_consuming:
-			AttributeModifier.add_attribute(stamina_container, StaminaContainer.ENERGY_ATTRIBUTE_TARGET.CONSUMPTION_RATE, str(get_instance_id()), -20, AttributeModifier.OPERATION_TYPE.ADD_VALUE)
+			stamina.add_modifier("running", AttributeModifier.new("consumption_rate", 20, AttributeModifier.OPERATION_TYPE.ADD_VALUE))
 			_is_sprint_consuming = true
 		# Only remove attribute if we shouldn't consume but we are currently consuming
 		elif not should_consume and _is_sprint_consuming:
-			AttributeModifier.remove_attribute(stamina_container, str(get_instance_id()))
-			stamina_container.recalculate_attributes()
+			stamina.remove_modifier("running")
 			_is_sprint_consuming = false
 
 func move_character(delta: float):

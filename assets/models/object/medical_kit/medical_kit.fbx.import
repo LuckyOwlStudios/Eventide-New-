@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dika40v6thgwn"
-path="res://.godot/imported/medical_kit.fbx-754bba5c0a72d7268a19173994a5dca0.scn"
+path="res://.godot/imported/medical_kit.fbx-25b35532bf8e8ecd9981424cb672eea0.scn"
 
 [deps]
 
-source_file="res://assets/models/object/medical_kit/medical_kit.fbx"
-dest_files=["res://.godot/imported/medical_kit.fbx-754bba5c0a72d7268a19173994a5dca0.scn"]
+source_file="res://Assets/models/object/medical_kit/medical_kit.fbx"
+dest_files=["res://.godot/imported/medical_kit.fbx-25b35532bf8e8ecd9981424cb672eea0.scn"]
 
 [params]
 

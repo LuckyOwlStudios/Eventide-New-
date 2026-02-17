@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://o1sj4gwhqnsu"]
+
+[ext_resource type="Script" uid="uid://b5mai8rta5oio" path="res://PackedScenes/main_ship/main_ship.gd" id="1_iniy5"]
+[ext_resource type="Script" uid="uid://b045m1wa612et" path="res://Components/power_container_component.gd" id="2_now3p"]
+[ext_resource type="PackedScene" uid="uid://cp3kamwgbpubr" path="res://Assets/models/main_ship/main_ship_front.blend" id="3_rwsjb"]
+[ext_resource type="PackedScene" uid="uid://dpb4lxjpdbemj" path="res://PackedScenes/structure/doors/main_hatch.tscn" id="4_ygktp"]
+[ext_resource type="PackedScene" uid="uid://db2fdfr4j3v6o" path="res://PackedScenes/main_ship/hangar.tscn" id="5_qn0xr"]
+
+[node name="MainShip" type="Node3D" unique_id=1172553227]
+script = ExtResource("1_iniy5")
+metadata/_custom_type_script = "uid://b5mai8rta5oio"
+
+[node name="PowerContainerComponent" type="Node" parent="." unique_id=1877115621]
+script = ExtResource("2_now3p")
+
+[node name="model" parent="." unique_id=54538200 instance=ExtResource("3_rwsjb")]
+
+[node name="Main Hatch" parent="." unique_id=348054460 instance=ExtResource("4_ygktp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -23.75)
+debug = true
+open = true
+
+[node name="Rooms" type="Node3D" parent="." unique_id=575956948]
+
+[node name="Hangar Room" parent="Rooms" unique_id=1873537504 instance=ExtResource("5_qn0xr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1222751444]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=509537856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 16)
+flip_faces = true
+size = Vector3(8, 4, 16)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=666417182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3.5)
+flip_faces = true
+size = Vector3(8, 3, 7)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=784733448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, 20)
+flip_faces = true
+size = Vector3(9, 3, 8)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2043920782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, 9.375)
+flip_faces = true
+size = Vector3(16, 3, 2.75)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1886117167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.25, -21)
+flip_faces = true
+size = Vector3(9, 3.5, 6)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=467145355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.5, -5)
+flip_faces = true
+size = Vector3(3, 3, 24)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1833517814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, -17.5)
+flip_faces = true
+size = Vector3(2, 2, 1)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1691757029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 7.5)
+flip_faces = true
+size = Vector3(2, 2, 1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1685999579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 11.25)
+flip_faces = true
+size = Vector3(2, 2, 1)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1955181787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, -6, 11.25)
+flip_faces = true
+size = Vector3(2, 2, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1385309835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 16)
+flip_faces = true
+size = Vector3(8, 3, 16)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=725268334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 1.5)
+flip_faces = true
+size = Vector3(8, 3, 11)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=414192285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 7.5)
+flip_faces = true
+size = Vector3(2, 2, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1757016786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 16)
+flip_faces = true
+size = Vector3(3, 3, 16)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1177891315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1, 16)
+flip_faces = true
+size = Vector3(3, 3, 16)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1517106436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.5, 22.5)
+flip_faces = true
+size = Vector3(1, 2, 2)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1541260963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.5, 22.5)
+flip_faces = true
+size = Vector3(1, 2, 2)

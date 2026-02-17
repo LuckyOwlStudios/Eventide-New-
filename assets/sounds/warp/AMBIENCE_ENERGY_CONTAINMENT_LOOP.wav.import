@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bw35rcxepptd"
-path="res://.godot/imported/AMBIENCE_ENERGY_CONTAINMENT_LOOP.wav-2649ddc52ca3c59b2808857b60df7371.sample"
+path="res://.godot/imported/AMBIENCE_ENERGY_CONTAINMENT_LOOP.wav-19cf69abe91823de661ae9dbf177565e.sample"
 
 [deps]
 
-source_file="res://assets/sounds/warp/AMBIENCE_ENERGY_CONTAINMENT_LOOP.wav"
-dest_files=["res://.godot/imported/AMBIENCE_ENERGY_CONTAINMENT_LOOP.wav-2649ddc52ca3c59b2808857b60df7371.sample"]
+source_file="res://Assets/sounds/warp/AMBIENCE_ENERGY_CONTAINMENT_LOOP.wav"
+dest_files=["res://.godot/imported/AMBIENCE_ENERGY_CONTAINMENT_LOOP.wav-19cf69abe91823de661ae9dbf177565e.sample"]
 
 [params]
 

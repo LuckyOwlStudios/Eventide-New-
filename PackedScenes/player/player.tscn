@@ -1,0 +1,331 @@
+[gd_scene format=3 uid="uid://bp32v6ogcppbl"]
+
+[ext_resource type="PackedScene" uid="uid://ba1efnwa2ab70" path="res://PackedScenes/characters/walking_character.tscn" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://ds2drx2y3kgf7" path="res://PackedScenes/player/camera_effects.gd" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://bst34bciivckn" path="res://PackedScenes/player/player.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://ht70tvjbbvsa" path="res://PackedScenes/player/interaction_handler.gd" id="3_gmlin"]
+[ext_resource type="Script" uid="uid://bjpmu5sklv5h8" path="res://addons/raytraced_audio/raytraced_audio_listener.gd" id="3_ioxgp"]
+[ext_resource type="Texture2D" uid="uid://eua1cyifhgbg" path="res://Assets/textures/gui/hud/crosshairs/interact.png" id="5_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://bd4sa43ajcr3u" path="res://Assets/4258752618148123634.jpg" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://cgcwa0a1wgaxn" path="res://Components/movement/mouse_input_component.gd" id="6_75vfm"]
+[ext_resource type="Script" uid="uid://ccspwtn88f3e6" path="res://Components/attributes/types/stamina_attribute.gd" id="11_1y43v"]
+[ext_resource type="Script" uid="uid://cj3hd7n1315ul" path="res://Components/physics/orientator.gd" id="12_fm80t"]
+[ext_resource type="Script" uid="uid://d3w327n0sop6f" path="res://Components/movement/player_controlled_walking_controller.gd" id="12_gx1jg"]
+[ext_resource type="Script" uid="uid://du4ed2opqf1ka" path="res://Components/ui/progress_bar_reader.gd" id="15_myrg7"]
+[ext_resource type="Script" uid="uid://da1kia6t8s16r" path="res://Components/ui/cosmic_meter_reader.gd" id="16_3j4b4"]
+[ext_resource type="Texture2D" uid="uid://duq7dqtcj6wd7" path="res://Assets/textures/gui/hud/hurt.png" id="16_lgqa7"]
+[ext_resource type="Script" uid="uid://b65sx4ihn7us4" path="res://Components/ui/damage_overlay_rect.gd" id="16_uf5tr"]
+[ext_resource type="Texture2D" uid="uid://dea145582ewur" path="res://Assets/textures/gui/hud/heal.png" id="18_8ydkj"]
+[ext_resource type="Script" uid="uid://bws21482l0l3v" path="res://Components/ui/heal_overlay_rect.gd" id="18_lgqa7"]
+[ext_resource type="Script" uid="uid://byluyce3h3ody" path="res://Components/attributes/types/health_attribute.gd" id="21_3j4b4"]
+[ext_resource type="Script" uid="uid://6feqy75us2hs" path="res://PackedScenes/player/cosmic_timer.gd" id="22_yj68g"]
+[ext_resource type="Script" uid="uid://didr3qf7ej8rf" path="res://PackedScenes/ui/room_label.gd" id="24_cnsyf"]
+
+[sub_resource type="Animation" id="Animation_fm80t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yaw/Pitch/CameraEffects:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [75.0]
+}
+
+[sub_resource type="Animation" id="Animation_je7p5"]
+resource_name = "warp"
+length = 15.0
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Yaw/Pitch/CameraEffects:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 14.875, 15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [75.0, 100.0, 75.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gx1jg"]
+_data = {
+&"RESET": SubResource("Animation_fm80t"),
+&"warp": SubResource("Animation_je7p5")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gtgg"]
+albedo_texture = ExtResource("5_qek5x")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p47bc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ydkj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3j4b4"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ydkj"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.8513223, 0.5061946, 1.92523e-07, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yj68g"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 1, 1, 0.4)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[node name="Player" unique_id=859357007 groups=["Player"] instance=ExtResource("1_dovo2")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("2_gmlin")
+
+[node name="RaytracedAudioListener" type="AudioListener3D" parent="." index="0" unique_id=869866144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
+script = ExtResource("3_ioxgp")
+metadata/_custom_type_script = "uid://bjpmu5sklv5h8"
+
+[node name="CameraEffects" type="Camera3D" parent="Yaw/Pitch" index="0" unique_id=760625037 node_paths=PackedStringArray("player")]
+far = 8000.0
+script = ExtResource("2_dovo2")
+player = NodePath("../../..")
+metadata/_custom_type_script = "uid://ds2drx2y3kgf7"
+
+[node name="CameraAnimationPlayer" type="AnimationPlayer" parent="Yaw/Pitch/CameraEffects" index="0" unique_id=197981158]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_gx1jg")
+
+[node name="InteractionHandler" type="RayCast3D" parent="Yaw/Pitch/CameraEffects" index="1" unique_id=1236926489 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -2, 0)
+collision_mask = 4
+collide_with_areas = true
+script = ExtResource("3_gmlin")
+player = NodePath("../../../..")
+metadata/_custom_type_script = "uid://ht70tvjbbvsa"
+
+[node name="FullScreen" type="Control" parent="Yaw/Pitch/CameraEffects/InteractionHandler" index="0" unique_id=133909907]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="Control" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen" index="0" unique_id=1543239493]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen/Center" index="0" unique_id=104349913]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_5gtgg")
+expand_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen/Center" index="1" unique_id=1403865388]
+layout_mode = 0
+offset_left = -110.0
+offset_top = 94.0
+offset_right = 150.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "E TO INTERACT"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Yaw/Pitch/CameraEffects" index="2" unique_id=1676497125]
+spot_range = 10.564196
+spot_angle = 57.749157
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Yaw" index="1" unique_id=1672666423]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -0.625, 0)
+material_override = SubResource("StandardMaterial3D_5gtgg")
+mesh = SubResource("CapsuleMesh_p47bc")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" parent="." index="2"]
+shape = SubResource("CapsuleShape3D_8ydkj")
+
+[node name="PlayerControlledWalkingController" type="Node" parent="." index="6" unique_id=1906689789 node_paths=PackedStringArray("character")]
+script = ExtResource("12_gx1jg")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://d3w327n0sop6f"
+
+[node name="MouseInputComponent" type="Node" parent="." index="7" unique_id=144856201 node_paths=PackedStringArray("character")]
+script = ExtResource("6_75vfm")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://cgcwa0a1wgaxn"
+
+[node name="HealthAttribute" type="Node" parent="." index="8" unique_id=519533604]
+script = ExtResource("21_3j4b4")
+metadata/_custom_type_script = "uid://byluyce3h3ody"
+
+[node name="StaminaAttribute" type="Node" parent="." index="9" unique_id=999830580]
+script = ExtResource("11_1y43v")
+metadata/_custom_type_script = "uid://ccspwtn88f3e6"
+
+[node name="OrientationComponent" type="Node" parent="." index="10" unique_id=178026838]
+script = ExtResource("12_fm80t")
+metadata/_custom_type_script = "uid://cj3hd7n1315ul"
+
+[node name="HUD" type="Control" parent="." index="11" unique_id=1790231570]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stats" type="VBoxContainer" parent="HUD" index="0" unique_id=1270319316]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -100.0
+offset_right = 400.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/Stats" index="0" unique_id=1397000384 node_paths=PackedStringArray("attribute")]
+custom_minimum_size = Vector2(800, 40)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_3j4b4")
+script = ExtResource("15_myrg7")
+attribute = NodePath("../../../HealthAttribute")
+metadata/_custom_type_script = "uid://du4ed2opqf1ka"
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD/Stats" index="1" unique_id=1393018859 node_paths=PackedStringArray("attribute")]
+custom_minimum_size = Vector2(800, 20)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_8ydkj")
+script = ExtResource("15_myrg7")
+attribute = NodePath("../../../StaminaAttribute")
+metadata/_custom_type_script = "uid://du4ed2opqf1ka"
+
+[node name="DamageOverlayRect" type="TextureRect" parent="HUD" index="1" unique_id=483329807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_lgqa7")
+script = ExtResource("16_uf5tr")
+metadata/_custom_type_script = "uid://b65sx4ihn7us4"
+
+[node name="HealOverlayRect" type="TextureRect" parent="HUD" index="2" unique_id=1259232784]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_8ydkj")
+script = ExtResource("18_lgqa7")
+metadata/_custom_type_script = "uid://bws21482l0l3v"
+
+[node name="Cosmic Signature" type="VBoxContainer" parent="HUD" index="3" unique_id=287418367]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 30.0
+offset_right = 500.0
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HUD/Cosmic Signature" index="0" unique_id=484391936]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Cosmic Signature"
+horizontal_alignment = 1
+
+[node name="CosmicMeterReader" type="ProgressBar" parent="HUD/Cosmic Signature" index="1" unique_id=2024580056]
+custom_minimum_size = Vector2(1000, 40)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_yj68g")
+script = ExtResource("16_3j4b4")
+metadata/_custom_type_script = "uid://da1kia6t8s16r"
+
+[node name="Time" type="Label" parent="HUD/Cosmic Signature" index="2" unique_id=1238890031]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+script = ExtResource("22_yj68g")
+
+[node name="RoomLabel" type="Label" parent="HUD" index="4" unique_id=724755795 node_paths=PackedStringArray("character")]
+layout_mode = 1
+offset_left = 44.0
+offset_top = 27.0
+offset_right = 84.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 18
+text = "Room"
+script = ExtResource("24_cnsyf")
+character = NodePath("../..")
+metadata/_custom_type_script = "uid://didr3qf7ej8rf"

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dckujhl3qggdh"
-path="res://.godot/imported/left_behind_track.wav-20673a082d69decdedc3482d77038dbc.sample"
+path="res://.godot/imported/left_behind_track.wav-149ba24d6daea5004a57922637f5d7c9.sample"
 
 [deps]
 
-source_file="res://assets/sounds/misc/left_behind_track.wav"
-dest_files=["res://.godot/imported/left_behind_track.wav-20673a082d69decdedc3482d77038dbc.sample"]
+source_file="res://Assets/sounds/misc/left_behind_track.wav"
+dest_files=["res://.godot/imported/left_behind_track.wav-149ba24d6daea5004a57922637f5d7c9.sample"]
 
 [params]
 

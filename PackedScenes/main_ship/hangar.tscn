@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://db2fdfr4j3v6o"]
+
+[ext_resource type="Script" uid="uid://dryxujfychbgv" path="res://PackedScenes/structure/rooms/room.gd" id="1_heubk"]
+[ext_resource type="PackedScene" uid="uid://bhurmqdq16v6k" path="res://Assets/models/main_ship/rooms/hangar_room.blend" id="2_fg2nb"]
+[ext_resource type="Script" uid="uid://dl6ddadfeq33g" path="res://PackedScenes/objects/lights/room_light.gd" id="3_fg2nb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fg2nb"]
+size = Vector3(16, 7, 28)
+
+[node name="Hangar Room" type="Area3D" unique_id=1873537504]
+script = ExtResource("1_heubk")
+room_name = "Hangar"
+power_requirement = 1000.0
+metadata/_custom_type_script = "uid://dryxujfychbgv"
+
+[node name="hangar_room" parent="." unique_id=619567875 instance=ExtResource("2_fg2nb")]
+
+[node name="RoomLightController" type="Node3D" parent="." unique_id=440821601]
+script = ExtResource("3_fg2nb")
+metadata/_custom_type_script = "uid://dl6ddadfeq33g"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2023448581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_fg2nb")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=962980689]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node3D" unique_id=80053479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -0.5)
+size = Vector3(4, 2, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node3D" unique_id=1821742118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -0.5)
+size = Vector3(4, 2, 1)

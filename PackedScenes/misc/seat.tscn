@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cplkbpfnv3f0x"]
+
+[ext_resource type="Script" uid="uid://dtb8ba7rbbbvj" path="res://PackedScenes/misc/seat.gd" id="1_dlw3i"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://PackedScenes/objects/interactable_object.gd" id="1_qtm0x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_36nxe"]
+size = Vector3(1, 1.5, 1)
+
+[node name="Seat" type="RemoteTransform3D" unique_id=1121923060]
+script = ExtResource("1_dlw3i")
+metadata/_custom_type_script = "uid://dtb8ba7rbbbvj"
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=803393529]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2085824061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5625, 0)
+size = Vector3(0.75, 0.125, 0.75)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1494344567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.4375)
+size = Vector3(0.75, 1, 0.125)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1810791512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+size = Vector3(0.625, 0.5, 0.625)
+
+[node name="InteractableObject" type="Area3D" parent="." unique_id=4766020]
+script = ExtResource("1_qtm0x")
+prompt_text = "Sit"
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject" unique_id=306580564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_36nxe")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=885086590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://eua1cyifhgbg"
-path="res://.godot/imported/interact.png-db9b67a4f5a103e6505b5c819472c8d9.ctex"
+path="res://.godot/imported/interact.png-37fa39d69c606853c4939a02db5847a7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/gui/hud/crosshairs/interact.png"
-dest_files=["res://.godot/imported/interact.png-db9b67a4f5a103e6505b5c819472c8d9.ctex"]
+source_file="res://Assets/textures/gui/hud/crosshairs/interact.png"
+dest_files=["res://.godot/imported/interact.png-37fa39d69c606853c4939a02db5847a7.ctex"]
 
 [params]
 

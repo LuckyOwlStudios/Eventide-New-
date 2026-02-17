@@ -34,47 +34,47 @@ func update_last_consume_time(_previous_value: float, _current_value: float, cha
 	if change_amount < 0:
 		_last_consumption_time = _time_before_regen
 
-func _process(delta: float) -> void:
-	
-	if unlimited:
-		return
-	
-	# Determine if we are consuming stamina!
-	_is_consuming = _consumption_rate < 0 and _value > 0
-	
-	# Consume stamina if we are consuming
-	if is_consuming():
-		if _consumption_rate < 0 and _value > 0:
-			# FIXED: Use change_value directly instead of consume_stamina to avoid feedback loop
-			var consumption_amount = _consumption_rate * delta
-			change_value(consumption_amount, false)
-	else:
-		# Countdown consumption delay timer
-		if _last_consumption_time > 0.0:
-			_last_consumption_time = max(_last_consumption_time - delta, 0.0)
-			return  # Don't regen if recently consumed stamina
-		
-		# Try and regenerate stamina
-		if _last_consumption_time == 0:
-			# Handle regeneration
-			super._process(delta)
+#func _process(delta: float) -> void:
+	#
+	#if unlimited:
+		#return
+	#
+	## Determine if we are consuming stamina!
+	#_is_consuming = _consumption_rate < 0 and _value > 0
+	#
+	## Consume stamina if we are consuming
+	#if is_consuming():
+		#if _consumption_rate < 0 and _value > 0:
+			## FIXED: Use change_value directly instead of consume_stamina to avoid feedback loop
+			#var consumption_amount = _consumption_rate * delta
+			#change_value(consumption_amount, false)
+	#else:
+		## Countdown consumption delay timer
+		#if _last_consumption_time > 0.0:
+			#_last_consumption_time = max(_last_consumption_time - delta, 0.0)
+			#return  # Don't regen if recently consumed stamina
+		#
+		## Try and regenerate stamina
+		#if _last_consumption_time == 0:
+			## Handle regeneration
+			#super._process(delta)
 
-func consume_stamina(amount: float) -> bool:
-	if can_consume(amount) and change_value(-amount, false):  # FIXED: Make amount negative
-		_last_consumption_time = _time_before_regen
-		return true
-	else:
-		return false
+#func consume_stamina(amount: float) -> bool:
+	#if can_consume(amount) and change_value(-amount, false):  # FIXED: Make amount negative
+		#_last_consumption_time = _time_before_regen
+		#return true
+	#else:
+		#return false
 
-func can_consume(amount: float) -> bool:
-	return (_value - amount) > 0
-
-## Check whether or not stamina is being consumed
-func is_consuming() -> bool:
-	return _is_consuming
-
-func recalculate_attributes():
-	super.recalculate_attributes()
-	# Make sure regeneration rate never gets below 0
-	_rate_of_change = max(_rate_of_change, 0)
-	_consumption_rate = minf(AttributeModifier.calculate_attribute_value(attributes, 2, 0), 0)
+#func can_consume(amount: float) -> bool:
+	#return (_value - amount) > 0
+#
+### Check whether or not stamina is being consumed
+#func is_consuming() -> bool:
+	#return _is_consuming
+#
+#func recalculate_attributes():
+	#super.recalculate_attributes()
+	## Make sure regeneration rate never gets below 0
+	#_rate_of_change = max(_rate_of_change, 0)
+	#_consumption_rate = minf(AttributeMod.calculate_attribute_value(attributes, 2, 0), 0)

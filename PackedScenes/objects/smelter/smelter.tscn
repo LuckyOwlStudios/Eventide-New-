@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c56ctmhh1eexe"]
+
+[node name="Smelter" type="Node3D" unique_id=765301084]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=292065903]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=509446650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+size = Vector3(4, 4, 4)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1051395056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.125)
+operation = 2
+size = Vector3(3.5, 3, 3.75)

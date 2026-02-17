@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cb8caawyntfwf"
-path.s3tc="res://.godot/imported/metal_palette.png-48dee8bb2bbe331b9efaed88a177fc84.s3tc.ctex"
+path.s3tc="res://.godot/imported/metal_palette.png-25984488a3b1be1db7182050aded3e42.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/models/object/metal_palette/metal_palette.png"
-dest_files=["res://.godot/imported/metal_palette.png-48dee8bb2bbe331b9efaed88a177fc84.s3tc.ctex"]
+source_file="res://Assets/models/object/metal_palette/metal_palette.png"
+dest_files=["res://.godot/imported/metal_palette.png-25984488a3b1be1db7182050aded3e42.s3tc.ctex"]
 
 [params]
 

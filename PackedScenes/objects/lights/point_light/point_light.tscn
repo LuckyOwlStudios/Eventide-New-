@@ -1,0 +1,66 @@
+[gd_scene format=4 uid="uid://cw5565mmfks3o"]
+
+[ext_resource type="Script" uid="uid://dl6ddadfeq33g" path="res://PackedScenes/objects/lights/room_light.gd" id="1_bu2b8"]
+[ext_resource type="PackedScene" uid="uid://rc50edv14fhx" path="res://Assets/models/object/point_light/point_light.fbx" id="2_357f3"]
+[ext_resource type="Texture2D" uid="uid://wotium702m8i" path="res://Assets/models/object/point_light/point_light.png" id="3_357f3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akcq8"]
+resource_name = "point_light.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_357f3")
+roughness = 0.0
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nfxyg"]
+_surfaces = [{
+"aabb": AABB(-0.125, 0.0625, -0.125, 0.25, 1e-05, 0.25),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"name": "point_light.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAPgAAgD0AAAC+AAAAPgAAgD0AAAA+AAAAvgAAgD0AAAA+AAAAvgAAgD0AAAC+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_p2ah6"]
+resource_name = "light"
+_surfaces = [{
+"aabb": AABB(-0.125, 0.0625, -0.125, 0.25, 1e-05, 0.25),
+"attribute_data": PackedByteArray("AABAPwAAAAAAAEA/AACAPgAAAD8AAIA+AAAAPwAAAAA="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"material": SubResource("StandardMaterial3D_akcq8"),
+"name": "point_light.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAPgAAgD0AAAC+AAAAPgAAgD0AAAA+AAAAvgAAgD0AAAA+AAAAvgAAgD0AAAC+/3///////7//f///////v/9///////+//3///////78=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_nfxyg")
+
+[node name="PointLight" type="Node3D" node_paths=PackedStringArray("light_meshes", "lights")]
+script = ExtResource("1_bu2b8")
+light_meshes = [NodePath("point_light/light")]
+lights = [NodePath("SpotLight3D")]
+metadata/_custom_type_script = "uid://dl6ddadfeq33g"
+
+[node name="point_light" parent="." instance=ExtResource("2_357f3")]
+
+[node name="light" parent="point_light" index="1"]
+mesh = SubResource("ArrayMesh_p2ah6")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.125, 0)
+shadow_enabled = true
+spot_range = 12.0
+spot_angle = 60.0
+
+[editable path="point_light"]

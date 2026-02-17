@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dfnpqxps7t5xp"]
+
+[ext_resource type="Script" uid="uid://de5k5r64o88bj" path="res://PackedScenes/system/system_handler.gd" id="1_5gjw5"]
+[ext_resource type="Texture2D" uid="uid://qpu265m2u15j" path="res://Assets/textures/sky_box/panorama4.jpg" id="2_jb7wx"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_t2cjk"]
+panorama = ExtResource("2_jb7wx")
+
+[sub_resource type="Sky" id="Sky_pkadl"]
+sky_material = SubResource("PanoramaSkyMaterial_t2cjk")
+
+[sub_resource type="Environment" id="Environment_vpjop"]
+background_mode = 2
+sky = SubResource("Sky_pkadl")
+reflected_light_source = 2
+tonemap_mode = 2
+sdfgi_use_occlusion = true
+glow_enabled = true
+
+[node name="SystemHandler" type="Node3D" unique_id=941639668]
+script = ExtResource("1_5gjw5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=641630865]
+environment = SubResource("Environment_vpjop")
+
+[node name="Background" type="Node3D" parent="." unique_id=781447035]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 0, 0, 0)

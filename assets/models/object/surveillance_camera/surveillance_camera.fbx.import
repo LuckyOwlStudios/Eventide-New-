@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ckjo1aqqffdpx"
-path="res://.godot/imported/surveillance_camera.fbx-925904790cbc89e1d465b8201409898f.scn"
+path="res://.godot/imported/surveillance_camera.fbx-3d42854e3e673a75c35e78f2d41e9d0a.scn"
 
 [deps]
 
-source_file="res://assets/models/object/surveillance_camera/surveillance_camera.fbx"
-dest_files=["res://.godot/imported/surveillance_camera.fbx-925904790cbc89e1d465b8201409898f.scn"]
+source_file="res://Assets/models/object/surveillance_camera/surveillance_camera.fbx"
+dest_files=["res://.godot/imported/surveillance_camera.fbx-3d42854e3e673a75c35e78f2d41e9d0a.scn"]
 
 [params]
 

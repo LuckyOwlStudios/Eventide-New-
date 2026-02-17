@@ -9,4 +9,4 @@ func _ready() -> void:
 
 func setup(world: World):
 	if world:
-		container_component = world.cosmic_meter
+		attribute = world.cosmic_meter

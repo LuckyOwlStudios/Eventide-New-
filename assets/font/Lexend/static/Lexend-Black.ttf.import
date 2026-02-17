@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://buyhbw5jx77cm"
-path="res://.godot/imported/Lexend-Black.ttf-70b70601b96654014fb51b33af6504f2.fontdata"
+path="res://.godot/imported/Lexend-Black.ttf-393dd7ec47ffc1b124ed90ac7f722e34.fontdata"
 
 [deps]
 
-source_file="res://assets/font/Lexend/static/Lexend-Black.ttf"
-dest_files=["res://.godot/imported/Lexend-Black.ttf-70b70601b96654014fb51b33af6504f2.fontdata"]
+source_file="res://Assets/font/Lexend/static/Lexend-Black.ttf"
+dest_files=["res://.godot/imported/Lexend-Black.ttf-393dd7ec47ffc1b124ed90ac7f722e34.fontdata"]
 
 [params]
 

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dtoqtuad1ca3s"]
+
+[ext_resource type="Script" uid="uid://ciffb1iilrakj" path="res://PackedScenes/item/dropped_item.gd" id="1_nphnu"]
+[ext_resource type="Resource" uid="uid://bocf0gai1n8mo" path="res://Resources/item/types/scrap_metal.tres" id="2_lg86b"]
+[ext_resource type="Script" uid="uid://63p5dlrtrnvl" path="res://Components/inventory/itemstack/itemstack.gd" id="3_kovhf"]
+
+[sub_resource type="Resource" id="Resource_lry20"]
+script = ExtResource("3_kovhf")
+item = ExtResource("2_lg86b")
+metadata/_custom_type_script = "uid://63p5dlrtrnvl"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7xvb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lg86b"]
+
+[node name="DroppedItem" type="RigidBody3D" unique_id=1825490067]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_nphnu")
+item_stack = SubResource("Resource_lry20")
+metadata/_custom_type_script = "uid://ciffb1iilrakj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1714798099]
+shape = SubResource("BoxShape3D_f7xvb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=76529102]
+mesh = SubResource("BoxMesh_lg86b")

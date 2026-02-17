@@ -16,11 +16,9 @@ func _ready() -> void:
 		area.body_exited.connect(_body_exited)
 
 func _body_entered(body: Node3D):
-	if body is AdvancedCharacterBody3D:
-		if body.has_health():
-			AttributeModifier.add_attribute(body.get_health(), HealthContainer.HEALTH_ATTRIBUTE_TARGET.REGENERATION, str(get_instance_id()), -damaging_amount, AttributeModifier.OPERATION_TYPE.ADD_VALUE)
+	if body.get("_health_container") as HealthContainer:
+		AttributeModifier.add_attribute(body.get("_health_container"), HealthContainer.HEALTH_ATTRIBUTE_TARGET.REGENERATION, str(get_instance_id()), -damaging_amount, AttributeModifier.OPERATION_TYPE.ADD_VALUE)
 
 func _body_exited(body: Node3D):
-	if body is AdvancedCharacterBody3D:
-		if body.has_health():
-			AttributeModifier.remove_attribute(body.get_health(), str(get_instance_id()))
+	if body.has_health():
+		AttributeModifier.remove_attribute(body.get("_health_container"), str(get_instance_id()))

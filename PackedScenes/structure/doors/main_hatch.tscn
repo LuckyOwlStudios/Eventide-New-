@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://dpb4lxjpdbemj"]
+
+[ext_resource type="Script" uid="uid://15ta7rgllg44" path="res://PackedScenes/structure/doors/main_hatch.gd" id="1_mlggi"]
+[ext_resource type="PackedScene" uid="uid://bjyajxitn0eck" path="res://Assets/models/main_ship/parts/doors/inner_blast_door.blend" id="2_lbtiu"]
+[ext_resource type="PackedScene" uid="uid://cy6nhau8p6tcc" path="res://Assets/models/main_ship/parts/doors/outer_blast_door.blend" id="2_p01tp"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://PackedScenes/objects/interactable_object.gd" id="7_tgsrs"]
+
+[sub_resource type="Animation" id="Animation_8rfdq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("inner_blast_door/LeftDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("inner_blast_door/RightDoor:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("outer_blast_door/BigDoor:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("outer_blast_door/SmallDoor:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_mlggi"]
+resource_name = "open"
+length = 10.0
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("inner_blast_door/LeftDoor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(5, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-4.5, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("inner_blast_door/RightDoor:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(5, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(4.5, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LeftOmniLight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 6, 6.25, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RightOmniLight:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 6, 6.25, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("outer_blast_door/BigDoor:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -7, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("outer_blast_door/SmallDoor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 3, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p01tp"]
+_data = {
+&"RESET": SubResource("Animation_8rfdq"),
+&"open": SubResource("Animation_mlggi")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gtrde"]
+size = Vector3(10, 6, 1.25)
+
+[node name="Main Hatch" type="Node3D" unique_id=348054460 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_mlggi")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="inner_blast_door" parent="." unique_id=1843719073 instance=ExtResource("2_lbtiu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.75)
+
+[node name="outer_blast_door" parent="." unique_id=1487454352 instance=ExtResource("2_p01tp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -0.75)
+
+[node name="BigDoor" parent="outer_blast_door" index="0" unique_id=1879386099]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Cube" parent="outer_blast_door/BigDoor" index="0" unique_id=2016060060]
+transform = Transform3D(1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SmallDoor" parent="outer_blast_door" index="1" unique_id=213730177]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LeftOmniLight" type="OmniLight3D" parent="." unique_id=2056350152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 7, -0.75)
+visible = false
+light_color = Color(1, 0.8352941, 0.29411766, 1)
+light_energy = 3.0
+
+[node name="RightOmniLight" type="OmniLight3D" parent="." unique_id=1006892022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 7, -0.75)
+visible = false
+light_color = Color(1, 0.8352941, 0.29411766, 1)
+light_energy = 3.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=789087780]
+libraries/ = SubResource("AnimationLibrary_p01tp")
+
+[node name="InteractableObject" type="Area3D" parent="." unique_id=659758477]
+script = ExtResource("7_tgsrs")
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject" unique_id=1886977910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.75)
+shape = SubResource("BoxShape3D_gtrde")
+
+[editable path="inner_blast_door"]
+[editable path="outer_blast_door"]

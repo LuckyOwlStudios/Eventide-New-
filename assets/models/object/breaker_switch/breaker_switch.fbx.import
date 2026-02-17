@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ddre244tmo36p"
-path="res://.godot/imported/breaker_switch.fbx-a92dec2da658db66d33e6c1c0c85662a.scn"
+path="res://.godot/imported/breaker_switch.fbx-0f361b8d8fed2db965c0efa4ee96dd7f.scn"
 
 [deps]
 
-source_file="res://assets/models/object/breaker_switch/breaker_switch.fbx"
-dest_files=["res://.godot/imported/breaker_switch.fbx-a92dec2da658db66d33e6c1c0c85662a.scn"]
+source_file="res://Assets/models/object/breaker_switch/breaker_switch.fbx"
+dest_files=["res://.godot/imported/breaker_switch.fbx-0f361b8d8fed2db965c0efa4ee96dd7f.scn"]
 
 [params]
 

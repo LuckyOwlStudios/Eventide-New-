@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Eventide"
-run/main_scene="uid://bc53nke72xb2m"
+run/main_scene="uid://dbigtlb8hvqs7"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -25,10 +25,10 @@ buses/default_bus_layout="uid://br6ewuajf5wu7"
 
 [autoload]
 
-EventHandler="*res://game/singtons/event_handler.gd"
+EventHandler="*res://Game/singtons/event_handler.gd"
 Shaker="*uid://deonu50vjdifj"
-CodeUtil="*res://game/singtons/code_util.gd"
-WorldHandler="*res://game/singtons/world_manager.gd"
+CodeUtil="*res://Game/singtons/code_util.gd"
+WorldHandler="*res://Game/singtons/world_manager.gd"
 AudioManager="*uid://bqe6prkvlbwr"
 
 [debug]
@@ -46,6 +46,17 @@ window/size/mode=2
 
 enabled=PackedStringArray("res://addons/raytraced_audio/plugin.cfg", "res://addons/script-ide/plugin.cfg", "res://addons/shaker/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://Assets/": "pink",
+"res://Components/": "green",
+"res://Game/": "orange",
+"res://PackedScenes/": "blue",
+"res://Resources/": "purple",
+"res://addons/": "gray"
+}
+
 [global_group]
 
 Player=""
@@ -55,7 +66,7 @@ Item=""
 
 [gui]
 
-theme/custom_font="uid://05fs8wyu2d4p"
+theme/custom_font="uid://dogvs0u2exmy2"
 
 [importer_defaults]
 

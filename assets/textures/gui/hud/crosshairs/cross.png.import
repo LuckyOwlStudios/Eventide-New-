@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgrh8ke5csavq"
-path="res://.godot/imported/cross.png-ef3476d36795335410d15aeeb9d319d5.ctex"
+path="res://.godot/imported/cross.png-dfc905b1f75a622bfabf4b38cd858ad4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/gui/hud/crosshairs/cross.png"
-dest_files=["res://.godot/imported/cross.png-ef3476d36795335410d15aeeb9d319d5.ctex"]
+source_file="res://Assets/textures/gui/hud/crosshairs/cross.png"
+dest_files=["res://.godot/imported/cross.png-dfc905b1f75a622bfabf4b38cd858ad4.ctex"]
 
 [params]
 

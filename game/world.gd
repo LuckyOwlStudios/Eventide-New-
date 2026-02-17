@@ -6,7 +6,7 @@ var jump_count: int
 
 @onready var main_ship: MainShip = $MainShip
 @onready var system_handler: SystemHandler = $SystemHandler
-@onready var cosmic_meter: CosmicMeterContainer = $CosmicMeterContainer
+@onready var cosmic_meter: CosmicMeterAttribute = $CosmicMeterAttribute
 @onready var jump_handler: JumpHandler = $JumpHandler
 
 func _ready() -> void:

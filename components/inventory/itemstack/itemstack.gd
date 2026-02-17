@@ -1,7 +1,7 @@
 class_name ItemStack
 extends Resource
 
-const EMPTY = preload("uid://bwt3tkvwffn7k")
+const PLACEHOLDER = preload("uid://bwt3tkvwffn7k")
 
 @export var item: Item
 @export var count: int = 1

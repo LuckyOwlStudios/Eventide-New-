@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dmjk5iq36e88v"
-path="res://.godot/imported/Hyperspeed Jump Long Tail Low_01.wav-f39bd80718d9835b88be120e2a5c2b6a.sample"
+path="res://.godot/imported/Hyperspeed Jump Long Tail Low_01.wav-0217911c4035c20b4450b351961ead0c.sample"
 
 [deps]
 
-source_file="res://assets/sounds/warp/exit/Hyperspeed Jump Long Tail Low_01.wav"
-dest_files=["res://.godot/imported/Hyperspeed Jump Long Tail Low_01.wav-f39bd80718d9835b88be120e2a5c2b6a.sample"]
+source_file="res://Assets/sounds/warp/exit/Hyperspeed Jump Long Tail Low_01.wav"
+dest_files=["res://.godot/imported/Hyperspeed Jump Long Tail Low_01.wav-0217911c4035c20b4450b351961ead0c.sample"]
 
 [params]
 

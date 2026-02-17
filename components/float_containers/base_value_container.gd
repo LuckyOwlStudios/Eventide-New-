@@ -19,6 +19,8 @@ signal empty
 ## Emitted when this container is full
 signal full
 
+@export var attribute_name: String
+
 ## The value of this container
 @export var _value: float
 
@@ -79,6 +81,15 @@ func change_max_value(new_value: float) -> bool:
 	else:
 		return false
 
+## Recalculate all attributes and update component values
+func recalculate_attributes():
+	
+	# Recalculate max value
+	_max_value = AttributeMod.calculate_attribute_value(attributes, 0, _base_max_value)
+	
+	# Recalculate regeneration rate (direct value, not interval-based)
+	_rate_of_change = AttributeMod.calculate_attribute_value(attributes, 1, _base_rate_of_change)
+
 ## Empties the container
 func set_empty():
 	var old_value: float = _value
@@ -97,15 +108,6 @@ func set_full():
 		value_changed.emit(old_value, _value, change_amount, false)
 	full.emit()
 
-## Recalculate all attributes and update component values
-func recalculate_attributes():
-	
-	# Recalculate max value
-	_max_value = AttributeModifier.calculate_attribute_value(attributes, 0, _base_max_value)
-	
-	# Recalculate regeneration rate (direct value, not interval-based)
-	_rate_of_change = AttributeModifier.calculate_attribute_value(attributes, 1, _base_rate_of_change)
-
 ## Returns the value of the container
 func get_value() -> float:
 	return _value
@@ -117,14 +119,6 @@ func get_max_value() -> float:
 ## Returns a percentage based on fullness
 func get_percentage() -> float:
 	return _value / _max_value
-
-## Returns whether this container is full
-func is_full() -> bool:
-	return _value >= _max_value
-
-## Returns whether this container is full
-func is_empty() -> bool:
-	return _value == 0
 
 ## How long will it take for this container to be full base on its _rate_of_change variable
 func get_time_to_full() -> float:
@@ -139,3 +133,11 @@ func get_time_to_full() -> float:
 	# Calculate remaining value needed and divide by rate
 	var remaining_value = _max_value - _value
 	return remaining_value / _rate_of_change
+
+## Returns whether this container is full
+func is_full() -> bool:
+	return _value >= _max_value
+
+## Returns whether this container is full
+func is_empty() -> bool:
+	return _value == 0

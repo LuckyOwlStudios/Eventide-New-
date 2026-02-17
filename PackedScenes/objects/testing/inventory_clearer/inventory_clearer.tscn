@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dhroekdgtto3f"]
+
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://PackedScenes/objects/interactable_object.gd" id="1_e0lwe"]
+[ext_resource type="Script" uid="uid://bwthofv8r878i" path="res://PackedScenes/objects/testing/inventory_clearer/inventory_clearer.gd" id="1_mh52g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mh52g"]
+size = Vector3(0.5, 0.5, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mh52g"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="InventoryClearer" type="Node3D"]
+script = ExtResource("1_mh52g")
+
+[node name="InteractableObject" type="Area3D" parent="."]
+script = ExtResource("1_e0lwe")
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject"]
+shape = SubResource("BoxShape3D_mh52g")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+size = Vector3(0.5, 0.5, 0.25)
+material = SubResource("StandardMaterial3D_mh52g")

@@ -226,7 +226,7 @@ shader_parameter/_origin_generate = Vector3(0, 0.5, 0)
 shader_parameter/_time_generate = 1.0
 shader_parameter/_thickness_generate = 0.25
 shader_parameter/_collapse = false
-shader_parameter/_color_shield = Color(0.99923277, 1, 0.3, 1)
+shader_parameter/_color_shield = Color(0.7294555, 1, 0.3, 1)
 shader_parameter/_color_brightness_shield = 15.0
 shader_parameter/_intensity_shield = 2.5
 shader_parameter/glow_enabled = true
@@ -292,7 +292,7 @@ shader_parameter/_origin_generate = Vector3(0, 0.5, 0)
 shader_parameter/_time_generate = 1.0
 shader_parameter/_thickness_generate = 0.25
 shader_parameter/_collapse = false
-shader_parameter/_color_shield = Color(0.99923295, 0.3, 1, 1)
+shader_parameter/_color_shield = Color(0.7294555, 0.3, 1, 1)
 shader_parameter/_color_brightness_shield = 15.0
 shader_parameter/_intensity_shield = 2.5
 shader_parameter/glow_enabled = true
@@ -576,8 +576,8 @@ shader_parameter/_active_static_offset_hl = true
 shader_parameter/_strength_static_offset_hl = 1.0
 shader_parameter/_intensity_static_offset_hl = 5.0
 shader_parameter/_relative_origin_static = true
-shader_parameter/_origin_impact = Array[Vector3]([Vector3(13.802394, 0.77182305, 0.14186531), Vector3(13.800172, 0.8045909, -0.0761385), Vector3(14.506475, 0.1708444, 0.0067571998), Vector3(14.679333, 0.35979965, 0.08931327), Vector3(13.925272, 0.29247403, -0.22356117)])
-shader_parameter/_time_impact = [0.99937713, 0.95158994, 0.7877538, 0.44445142, 0.0]
+shader_parameter/_origin_impact = Array[Vector3]([Vector3(14.061359, 0.84877986, 0.39054215), Vector3(13.929963, 0.25589195, -0.17078143), Vector3(14.560391, 0.392572, 0.33261228), Vector3(13.8474655, 0.32275927, 0.10537344), Vector3(14.504401, 0.85607123, -0.34598768)])
+shader_parameter/_time_impact = [0.0, 0.9722273, 0.8426571, 0.55500716, 0.084275186]
 shader_parameter/_frequency_impact = 20.0
 shader_parameter/_waves_impact = 0.0
 shader_parameter/_fade_waves_impact = 2.0
@@ -646,8 +646,8 @@ shader_parameter/_active_static_offset_hl = true
 shader_parameter/_strength_static_offset_hl = 1.0
 shader_parameter/_intensity_static_offset_hl = 5.0
 shader_parameter/_relative_origin_static = true
-shader_parameter/_origin_impact = Array[Vector3]([Vector3(15.302394, 0.77182305, 0.14186531), Vector3(15.300172, 0.8045909, -0.0761385), Vector3(16.006475, 0.1708444, 0.0067571998), Vector3(16.179333, 0.35979965, 0.08931327), Vector3(15.425272, 0.29247403, -0.22356117)])
-shader_parameter/_time_impact = [0.99937713, 0.95158994, 0.7877538, 0.44445142, 0.0]
+shader_parameter/_origin_impact = Array[Vector3]([Vector3(15.561359, 0.84877986, 0.39054215), Vector3(15.429963, 0.25589195, -0.17078143), Vector3(16.06039, 0.392572, 0.33261228), Vector3(15.3474655, 0.32275927, 0.10537344), Vector3(16.004402, 0.85607123, -0.34598768)])
+shader_parameter/_time_impact = [0.0, 0.9722273, 0.8426571, 0.55500716, 0.084275186]
 shader_parameter/_frequency_impact = 20.0
 shader_parameter/_waves_impact = 0.0
 shader_parameter/_fade_waves_impact = 2.0
@@ -751,8 +751,8 @@ shader_parameter/_active_static_offset_hl = true
 shader_parameter/_strength_static_offset_hl = 1.0
 shader_parameter/_intensity_static_offset_hl = 5.0
 shader_parameter/_relative_origin_static = true
-shader_parameter/_origin_impact = Array[Vector3]([Vector3(18.939287, 0.55840427, -0.38952237), Vector3(18.89685, 0.5320401, 0.34737152), Vector3(19.71215, 0.4092492, -0.0055012107), Vector3(19.28847, 0.6376227, 0.49709624), Vector3(19.164627, 1.0135986, -0.26767063)])
-shader_parameter/_time_impact = [0.99937713, 0.95158994, 0.7877538, 0.44445142, 0.0]
+shader_parameter/_origin_impact = Array[Vector3]([Vector3(19.417885, 0.47344702, -0.45365077), Vector3(19.680109, 0.6215492, 0.25405034), Vector3(18.830538, 0.6929108, -0.25577223), Vector3(19.743906, 0.6450705, -0.06345022), Vector3(19.14627, 0.48998415, 0.47658855)])
+shader_parameter/_time_impact = [0.0, 0.9722273, 0.8426571, 0.55500716, 0.084275186]
 shader_parameter/_frequency_impact = 20.0
 shader_parameter/_waves_impact = 0.0
 shader_parameter/_fade_waves_impact = 2.0
@@ -822,8 +822,8 @@ shader_parameter/_active_static_offset_hl = true
 shader_parameter/_strength_static_offset_hl = 1.0
 shader_parameter/_intensity_static_offset_hl = 5.0
 shader_parameter/_relative_origin_static = true
-shader_parameter/_origin_impact = Array[Vector3]([Vector3(20.439287, 0.55840427, -0.38952237), Vector3(20.39685, 0.5320401, 0.34737152), Vector3(21.21215, 0.4092492, -0.0055012107), Vector3(20.78847, 0.6376227, 0.49709624), Vector3(20.664627, 1.0135986, -0.26767063)])
-shader_parameter/_time_impact = [0.99937713, 0.95158994, 0.7877538, 0.44445142, 0.0]
+shader_parameter/_origin_impact = Array[Vector3]([Vector3(20.917885, 0.47344702, -0.45365077), Vector3(21.180109, 0.6215492, 0.25405034), Vector3(20.330538, 0.6929108, -0.25577223), Vector3(21.243906, 0.6450705, -0.06345022), Vector3(20.64627, 0.48998415, 0.47658855)])
+shader_parameter/_time_impact = [0.0, 0.9722273, 0.8426571, 0.55500716, 0.084275186]
 shader_parameter/_frequency_impact = 20.0
 shader_parameter/_waves_impact = 0.0
 shader_parameter/_fade_waves_impact = 2.0
@@ -1038,7 +1038,7 @@ width = 700.0
 mesh = SubResource("QuadMesh_f5biq")
 
 [node name="ShieldPlane" parent="InteractionExample" unique_id=965832162 instance=ExtResource("1_uycqw")]
-transform = Transform3D(0.54611945, 0.85496813, -3.6837353e-08, 0, -4.4345615e-08, -1, -0.85496813, 0.54611945, -2.3530271e-08, -0.75, 0.6, 0)
+transform = Transform3D(0.33738297, -0.95672464, 4.1221732e-08, 0, -4.4345615e-08, -1, 0.95672464, 0.33738297, -1.4536597e-08, -0.75, 0.6, 0)
 mesh = SubResource("PlaneMesh_ppdwr")
 animation_curve = SubResource("Curve_7wpux")
 
@@ -1076,7 +1076,7 @@ skeleton = NodePath("../..")
 animation_curve = SubResource("Curve_be0g3")
 
 [node name="ShieldPlane" parent="ColorExample" unique_id=934462856 instance=ExtResource("1_uycqw")]
-transform = Transform3D(0.34234884, 0.9549853, -4.1793324e-08, 0, -4.37114e-08, -1, -0.9549853, 0.34234884, -1.4985428e-08, -0.75, 0.6, 0)
+transform = Transform3D(0.5416529, -0.8577493, 3.7540637e-08, 0, -4.37114e-08, -1, 0.8577493, 0.5416529, -2.3702826e-08, -0.75, 0.6, 0)
 mesh = SubResource("PlaneMesh_0hl5u")
 skeleton = NodePath("../ShieldSphere")
 animation_curve = SubResource("Curve_o6kf4")
@@ -1110,7 +1110,7 @@ mesh = SubResource("SphereMesh_d2qpy")
 animation_curve = SubResource("Curve_ebi6u")
 
 [node name="ShieldPlane" parent="DepthHighlight" unique_id=946472263 instance=ExtResource("1_uycqw")]
-transform = Transform3D(0.80111504, -0.6190435, 2.707383e-08, 0, -4.37114e-08, -1, 0.6190435, 0.80111504, -3.5036713e-08, -0.75, 0.6, 0)
+transform = Transform3D(-0.98102856, -0.2500522, 1.0935903e-08, 0, -4.37114e-08, -1, 0.2500522, -0.98102856, 4.290515e-08, -0.75, 0.6, 0)
 mesh = SubResource("PlaneMesh_ok5g2")
 animation_curve = SubResource("Curve_ftut7")
 
@@ -1124,7 +1124,7 @@ mesh = SubResource("BoxMesh_qsywp")
 skeleton = NodePath("../EnvironmentSphere")
 
 [node name="EnvironmentMovingPlatform" type="MeshInstance3D" parent="DepthHighlight" unique_id=648142876]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.49660558, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.6970276, 0)
 mesh = SubResource("BoxMesh_8tyb0")
 
 [node name="QuantizationExample" type="Node3D" parent="." unique_id=761119772]
@@ -1225,13 +1225,13 @@ width = 640.0
 mesh = SubResource("QuadMesh_f5biq")
 
 [node name="ShieldSphere" parent="WaveOptionsExample" unique_id=399985908 instance=ExtResource("3_twgkm")]
-transform = Transform3D(-0.106072634, 0, 0.9967176, 0, 1, 0, -0.9967176, 0, -0.106072634, 0.75, 0.6, 0)
+transform = Transform3D(0.85064334, 0, -0.53013194, 0, 1, 0, 0.53013194, 0, 0.85064334, 0.75, 0.6, 0)
 mesh = SubResource("SphereMesh_scixt")
 skeleton = NodePath("../..")
 animation_curve = SubResource("Curve_bsmyu")
 
 [node name="ShieldPlane" parent="WaveOptionsExample" unique_id=1980226456 instance=ExtResource("1_uycqw")]
-transform = Transform3D(-0.106072634, 0.70553076, 0.70553076, 0, 0.707107, -0.707107, -0.9967176, -0.075068265, -0.075068265, -0.75, 0.6, 0)
+transform = Transform3D(0.85064334, -0.37526777, -0.37526777, 0, 0.707107, -0.707107, 0.53013194, 0.6021211, 0.6021211, -0.75, 0.6, 0)
 mesh = SubResource("PlaneMesh_rnak8")
 skeleton = NodePath("../..")
 animation_curve = SubResource("Curve_iaf37")

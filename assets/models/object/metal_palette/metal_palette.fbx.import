@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://if4lab5j2rkj"
-path="res://.godot/imported/metal_palette.fbx-22ddfeb8586da1e29617a008b7a4d2a0.scn"
+path="res://.godot/imported/metal_palette.fbx-4dbe3677fc2e2fa61ab78031a5d6424d.scn"
 
 [deps]
 
-source_file="res://assets/models/object/metal_palette/metal_palette.fbx"
-dest_files=["res://.godot/imported/metal_palette.fbx-22ddfeb8586da1e29617a008b7a4d2a0.scn"]
+source_file="res://Assets/models/object/metal_palette/metal_palette.fbx"
+dest_files=["res://.godot/imported/metal_palette.fbx-4dbe3677fc2e2fa61ab78031a5d6424d.scn"]
 
 [params]
 

@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="ItemStack" load_steps=2 format=3 uid="uid://bwt3tkvwffn7k"]
+[gd_resource type="Resource" script_class="ItemStack" format=3 uid="uid://bwt3tkvwffn7k"]
 
-[ext_resource type="Script" uid="uid://63p5dlrtrnvl" path="res://components/inventory/itemstack/itemstack.gd" id="1_bg086"]
+[ext_resource type="Script" uid="uid://63p5dlrtrnvl" path="res://Components/inventory/itemstack/itemstack.gd" id="1_bg086"]
+[ext_resource type="Resource" uid="uid://bocf0gai1n8mo" path="res://Resources/item/types/scrap_metal.tres" id="1_lyjpa"]
 
 [resource]
 script = ExtResource("1_bg086")
+item = ExtResource("1_lyjpa")
 metadata/_custom_type_script = "uid://63p5dlrtrnvl"

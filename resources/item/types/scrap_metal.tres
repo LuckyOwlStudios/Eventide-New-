@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bocf0gai1n8mo"]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bocf0gai1n8mo"]
 
-[ext_resource type="Script" uid="uid://caqly245c2cxl" path="res://resources/item/item.gd" id="1_0w8ww"]
-[ext_resource type="PackedScene" uid="uid://d1nr3jcjalldv" path="res://scenes/item/scrap_metal/scrap_metal_model.tscn" id="1_bj4fp"]
+[ext_resource type="Script" uid="uid://caqly245c2cxl" path="res://Resources/item/item.gd" id="1_0w8ww"]
+[ext_resource type="PackedScene" uid="uid://d1nr3jcjalldv" path="res://PackedScenes/item/scrap_metal/scrap_metal_model.tscn" id="1_bj4fp"]
 
 [resource]
 script = ExtResource("1_0w8ww")

@@ -1,10 +1,10 @@
-class_name AttributeModifier extends Resource
+class_name AttributeMod extends Resource
 
-var _type: int # What we are affecting (using int for flexibility)
-var _id: String # A Unique identifier for it
-var _value: float # By how much are we changing
-var _operation: OPERATION_TYPE
-var _source: String # What gave this modifier (optional)
+@export var _type: int # What we are affecting (using int for flexibility)
+@export var _id: String # A Unique identifier for it
+@export var _value: float # By how much are we changing
+@export var _operation: OPERATION_TYPE
+@export var _source: String # What gave this modifier (optional)
 
 enum OPERATION_TYPE {
 	ADD_VALUE,
@@ -24,8 +24,8 @@ func _init(attribute_target: int, modifier_id: String, modifier_value: float, mo
 
 ## Add a new attribute modifier
 @warning_ignore("shadowed_variable")
-static func add_attribute(node_with_attribute_dict: Object, type: int, id: String, value: float, operation: AttributeModifier.OPERATION_TYPE, source: String = "") -> void:
-	var modifier = AttributeModifier.new(type, id, value, operation, source)
+static func add_attribute(node_with_attribute_dict: Object, type: int, id: String, value: float, operation: AttributeMod.OPERATION_TYPE, source: String = "") -> void:
+	var modifier = AttributeMod.new(type, id, value, operation, source)
 	node_with_attribute_dict.attributes[id] = modifier
 	
 	# Call recalculate_attributes if the node has that method
@@ -76,11 +76,11 @@ static func calculate_attribute_value(attributes: Dictionary, attribute_type: in
 	for modifier in attributes.values():
 		if modifier._type == attribute_type:
 			match modifier._operation:
-				AttributeModifier.OPERATION_TYPE.ADD_VALUE:
+				AttributeMod.OPERATION_TYPE.ADD_VALUE:
 					add_values += modifier._value
-				AttributeModifier.OPERATION_TYPE.ADD_MULTIPLIED_BASE:
+				AttributeMod.OPERATION_TYPE.ADD_MULTIPLIED_BASE:
 					base_multipliers += modifier._value
-				AttributeModifier.OPERATION_TYPE.ADD_MULTIPLIED_TOTAL:
+				AttributeMod.OPERATION_TYPE.ADD_MULTIPLIED_TOTAL:
 					total_multipliers *= (1.0 + modifier._value)
 	
 	# Apply operations in order: base + flat additions + base multipliers, then total multipliers
@@ -90,8 +90,8 @@ static func calculate_attribute_value(attributes: Dictionary, attribute_type: in
 	return result
 
 ## Get all attribute modifiers of a specific type
-static func get_attributes_by_type(attributes: Dictionary, attribute_type: int) -> Array[AttributeModifier]:
-	var result: Array[AttributeModifier] = []
+static func get_attributes_by_type(attributes: Dictionary, attribute_type: int) -> Array[AttributeMod]:
+	var result: Array[AttributeMod] = []
 	for modifier in attributes.values():
 		if modifier._type == attribute_type:
 			result.append(modifier)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc6gnxas4fgyk"
-path="res://.godot/imported/shoot.png-5b6e09ef1ce0a6b0498bfe173bf0bf03.ctex"
+path="res://.godot/imported/shoot.png-8229275936c58dedba497f8980d60320.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/gui/hud/crosshairs/shoot.png"
-dest_files=["res://.godot/imported/shoot.png-5b6e09ef1ce0a6b0498bfe173bf0bf03.ctex"]
+source_file="res://Assets/textures/gui/hud/crosshairs/shoot.png"
+dest_files=["res://.godot/imported/shoot.png-8229275936c58dedba497f8980d60320.ctex"]
 
 [params]
 

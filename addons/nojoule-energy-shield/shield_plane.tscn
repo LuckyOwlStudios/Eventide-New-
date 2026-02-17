@@ -10,8 +10,8 @@ render_priority = 0
 shader = ExtResource("1_uxet6")
 shader_parameter/_quantization = true
 shader_parameter/_steps_quantization = 5
-shader_parameter/_object_scale = 1.0
-shader_parameter/_object_size = 1.4
+shader_parameter/_object_scale = 10.0
+shader_parameter/_object_size = 14.0
 shader_parameter/_only_on_wave_visibility = false
 shader_parameter/_start_falloff_visibility = 0.5
 shader_parameter/_end_falloff_visibility = 0.3
@@ -62,19 +62,24 @@ shader_parameter/_show_normals = false
 [sub_resource type="PlaneMesh" id="PlaneMesh_7myad"]
 resource_local_to_scene = true
 material = SubResource("ShaderMaterial_6mbxq")
-size = Vector2(1, 1)
+size = Vector2(10, 6)
 subdivide_width = 128
 subdivide_depth = 128
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4004b"]
-size = Vector3(1, 0.05, 1)
+size = Vector3(10, 0.05, 6)
 
 [node name="ShieldPlane" type="MeshInstance3D" unique_id=1384572961]
 mesh = SubResource("PlaneMesh_7myad")
 script = ExtResource("1_sja5q")
 animation_curve = ExtResource("2_6wogk")
+handle_input_events = false
+body_entered_impact = true
+body_shape_entered_impact = true
+relative_impact_position = true
 
 [node name="Area3D" type="Area3D" parent="." unique_id=696935671]
+collision_mask = 59
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=413461477]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0)

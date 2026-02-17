@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ba1efnwa2ab70"]
+
+[ext_resource type="Script" uid="uid://dlxxk6axj0iki" path="res://PackedScenes/characters/walking_character_body_3D.gd" id="1_58pxs"]
+[ext_resource type="Script" uid="uid://dkb8ltjc6067n" path="res://addons/raytraced_audio/raytraced_audio_player_3d.gd" id="2_umyfi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_umyfi"]
+
+[node name="WalkingCharacter" type="CharacterBody3D" groups=["Characters"]]
+process_mode = 3
+script = ExtResource("1_58pxs")
+metadata/_custom_type_script = "uid://dlxxk6axj0iki"
+
+[node name="Yaw" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Pitch" type="Node3D" parent="Yaw"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_umyfi")
+
+[node name="StepAheadRayCast" type="RayCast3D" parent="."]
+
+[node name="StepBelowRayCast" type="RayCast3D" parent="."]
+
+[node name="StepAudioPlayer" type="AudioStreamPlayer3D" parent="."]
+script = ExtResource("2_umyfi")
+metadata/_custom_type_script = "uid://dkb8ltjc6067n"

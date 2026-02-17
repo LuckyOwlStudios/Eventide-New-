@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk6f2gwajt6fd"
-path="res://.godot/imported/panorama5.jpg-82ab74f78f9ad812472fe50002fe0ecf.ctex"
+path="res://.godot/imported/panorama5.jpg-02687b5792bdecf6f452d2648412dc3a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/sky_box/panorama5.jpg"
-dest_files=["res://.godot/imported/panorama5.jpg-82ab74f78f9ad812472fe50002fe0ecf.ctex"]
+source_file="res://Assets/textures/sky_box/panorama5.jpg"
+dest_files=["res://.godot/imported/panorama5.jpg-02687b5792bdecf6f452d2648412dc3a.ctex"]
 
 [params]
 

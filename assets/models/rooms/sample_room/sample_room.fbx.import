@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://2uni4p1xxjmq"
-path="res://.godot/imported/sample_room.fbx-16539ba2644ddab92ffadf6af1bddee3.scn"
+path="res://.godot/imported/sample_room.fbx-445fa6bbfd5ae55f8a2a2f37bf30fbf3.scn"
 
 [deps]
 
-source_file="res://assets/models/rooms/sample_room/sample_room.fbx"
-dest_files=["res://.godot/imported/sample_room.fbx-16539ba2644ddab92ffadf6af1bddee3.scn"]
+source_file="res://Assets/models/rooms/sample_room/sample_room.fbx"
+dest_files=["res://.godot/imported/sample_room.fbx-445fa6bbfd5ae55f8a2a2f37bf30fbf3.scn"]
 
 [params]
 

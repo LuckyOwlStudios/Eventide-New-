@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://coswcnd7ey5ol"
-path="res://.godot/imported/wall_mount.fbx-fb1cedaf7b4a5c3cd51ad167ee7d4fd0.scn"
+path="res://.godot/imported/wall_mount.fbx-ef2a2183d4281268bc7ccf63f6bf8aa0.scn"
 
 [deps]
 
-source_file="res://assets/models/object/surveillance_camera/wall_mount.fbx"
-dest_files=["res://.godot/imported/wall_mount.fbx-fb1cedaf7b4a5c3cd51ad167ee7d4fd0.scn"]
+source_file="res://Assets/models/object/surveillance_camera/wall_mount.fbx"
+dest_files=["res://.godot/imported/wall_mount.fbx-ef2a2183d4281268bc7ccf63f6bf8aa0.scn"]
 
 [params]
 

@@ -78,7 +78,7 @@ func find_empty_slot_index() -> int:
 ## [br] - If the index is out of bounds, we will return [constant ItemStack.EMPTY]
 func get_item(slot_index: int) -> ItemStack:
 	if is_index_out_of_bounds(slot_index):
-		return ItemStack.EMPTY
+		return ItemStack.PLACEHOLDER
 	var slot: Slot = inventory.get(slot_index)
 	return slot.get_item_stack()
 

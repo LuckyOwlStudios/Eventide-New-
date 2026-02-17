@@ -1,0 +1,207 @@
+[gd_scene format=4 uid="uid://cs3f4k820y3ac"]
+
+[ext_resource type="Script" uid="uid://clceqxbv8ooou" path="res://PackedScenes/objects/medical_pack/medical_pack.gd" id="1_j61yp"]
+[ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://PackedScenes/objects/interactable_object.gd" id="2_prpqt"]
+[ext_resource type="PackedScene" uid="uid://dika40v6thgwn" path="res://Assets/models/object/medical_kit/medical_kit.fbx" id="3_txg0r"]
+[ext_resource type="Texture2D" uid="uid://bt5soiat1jhhd" path="res://Assets/models/object/medical_kit/medical_kit_0.png" id="4_qt1fn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j61yp"]
+size = Vector3(0.5, 0.5, 0.25045776)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_giyoh"]
+resource_name = "medical_kit.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_qt1fn")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hogp4"]
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -0.25, 0.5, 0.5, 0.125),
+"format": 34359742465,
+"index_count": 90,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAAADAAQABQADAAIAAwAFAAQABAAFAAYABwAGAAUABgAIAAQABQAJAAcAAgAJAAUACgAHAAkACwAEAAgABAALAAAACAAMAAsACQACAA0ACQANAAoADQACAAEADgAKAA0ADwALAAwADwAAAAsAAQAAAA8ADAAQAA8ADQARAA4AAQARAA0AEgAOABEADwATAAEAEwAPABAAAQATABEAEAASABMAEQATABIA"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AABAPgAAgD0AAIC+AABAPgAA4D4AAIC+AABAvgAA4D4AAIC+AABAvgAAgD0AAIC+AABAvgAAAAAAAEC+AACAvgAAgD0AAEC+AACAvgAAgD0AAAC+AACAvgAA4D4AAAC+AABAvgAAAAAAAAC+AACAvgAA4D4AAEC+AABAvgAAAD8AAAC+AABAPgAAAAAAAEC+AABAPgAAAAAAAAC+AABAvgAAAD8AAEC+AABAPgAAAD8AAAC+AACAPgAAgD0AAEC+AACAPgAAgD0AAAC+AABAPgAAAD8AAEC+AACAPgAA4D4AAAC+AACAPgAA4D4AAEC+")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_r1rgw"]
+resource_name = "beveled_cuboid"
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -0.25, 0.5, 0.5, 0.125),
+"attribute_data": PackedByteArray("AADgPgAAQD4AAOA+AAAAAAAAID8AAAAAAAAgPwAAQD4AACw/gAQ1PQAALD8AAAAAAABcPwAAAAAAAFw/gAQ1PQAAXD8AAMA9AAAsPwAAwD0AACw/gPtKPQAAXD+A+0o9AAAIPwAAQD4AAAg/AADAPgAAAD8AAMA+AAAAPwAAQD4AABA/AADAPgAACD8AAMA+AAAIPwAAQD4AABA/AABAPsMzIj+Yv5I9AAAsP3D8Sj0AACw/AADAPQAAXD9w/Eo9PcxlP5i/kj0AAFw/AADAPQAALD9gBjU9tjMiP0AKtTwAACw/AAAAAErMZT9ACrU8AABcP2AGNT0AAFw/AAAAAAAA4D4AAMA+AADgPgAAQD4AAPA+AABAPgAA8D4AAMA+AAAQPwAAYD4AABA/AABAPgAAGD8AAEA+AAAYPwAAYD4AACA/AADAPQAAUD8AAMA9AABQPwAAAD4AACA/AAAAPgAAGD8AAIA+AAAYPwAAkD4AABA/AACQPgAAED8AAIA+AAAAPwAAQD4AAAA/AADAPgAA8D4AAMA+AADwPgAAQD4AABg/AACQPgAAGD8AAKA+AAAQPwAAoD4AABA/AACQPgAAUD8AACA+AAAgPwAAID4AACA/AAAAPgAAUD8AAAA+AAAQPwAAgD4AABA/AABgPgAAGD8AAGA+AAAYPwAAgD4="),
+"format": 34359742487,
+"index_count": 90,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFwAYABkAGgAbABwAHQAeAB8AIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwAMAAxADIAMgAzADAANAA1ADYANgA3ADQAOAA5ADoAOgA7ADgAPAA9AD4APgA/ADwA"),
+"material": SubResource("StandardMaterial3D_giyoh"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 64,
+"vertex_data": PackedByteArray("AABAPgAAgD0AAIC+AABAPgAA4D4AAIC+AABAvgAA4D4AAIC+AABAvgAAgD0AAIC+AABAPgAA4D4AAIC+AABAPgAAAD8AAEC+AABAvgAAAD8AAEC+AABAvgAA4D4AAIC+AABAvgAAAAAAAEC+AABAPgAAAAAAAEC+AABAPgAAgD0AAIC+AABAvgAAgD0AAIC+AABAPgAA4D4AAIC+AABAPgAAgD0AAIC+AACAPgAAgD0AAEC+AACAPgAA4D4AAEC+AACAvgAAgD0AAEC+AABAvgAAgD0AAIC+AABAvgAA4D4AAIC+AACAvgAA4D4AAEC+AACAPgAAgD0AAEC+AABAPgAAgD0AAIC+AABAPgAAAAAAAEC+AABAvgAAgD0AAIC+AACAvgAAgD0AAEC+AABAvgAAAAAAAEC+AABAPgAA4D4AAIC+AACAPgAA4D4AAEC+AABAPgAAAD8AAEC+AACAvgAA4D4AAEC+AABAvgAA4D4AAIC+AABAvgAAAD8AAEC+AACAPgAAgD0AAAC+AACAPgAA4D4AAAC+AACAPgAA4D4AAEC+AACAPgAAgD0AAEC+AABAPgAAAAAAAAC+AACAPgAAgD0AAAC+AACAPgAAgD0AAEC+AABAPgAAAAAAAEC+AABAvgAAAAAAAAC+AABAPgAAAAAAAAC+AABAPgAAAAAAAEC+AABAvgAAAAAAAEC+AACAvgAAgD0AAAC+AABAvgAAAAAAAAC+AABAvgAAAAAAAEC+AACAvgAAgD0AAEC+AACAvgAA4D4AAAC+AACAvgAAgD0AAAC+AACAvgAAgD0AAEC+AACAvgAA4D4AAEC+AABAvgAAAD8AAAC+AACAvgAA4D4AAAC+AACAvgAA4D4AAEC+AABAvgAAAD8AAEC+AABAPgAAAD8AAAC+AABAvgAAAD8AAAC+AABAvgAAAD8AAEC+AABAPgAAAD8AAEC+AACAPgAA4D4AAAC+AABAPgAAAD8AAAC+AABAPgAAAD8AAEC+AACAPgAA4D4AAEC+/////wAA/7//////AAD/v/////8AAP+//////wAA/7//v///AAD/v/+///8AAP+//7///wAA/7//v///AAD/v/+/AAAAAP+//78AAAAA/7//vwAAAAD/v/+/AAAAAP+/////vwAA/9////+/AAD/3////78AAP/f////vwAA/98AAP+//z//vwAA/7//P/+/AAD/v/8//78AAP+//z//v1TVqioAIP+fVNWqKgAg/59U1aoqACD/n6oqqir/P//PqiqqKv8//8+qKqoq/z//z1TVVNX/H//fVNVU1f8f/99U1VTV/x//36oqVNX/P/+vqipU1f8//6+qKlTV/z//r////3//////////f/////////9//////////3///////7//P///////v/8///////+//z///////7//P///////fwAA////v/9/AAD///+//38AAP///7//fwAA////v/8//z//f/+//z//P/9//7//P/8//3//v/8//z//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//7//P/+//3//v/8//7//f/+//z//v/9//7//P/+//3//v/9///////+//3///////7//f///////v/9///////+//7//v///////v/+///////+//7///////7//v/////8=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_hogp4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j61yp"]
+resource_name = "medical_kit.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_qt1fn")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_cd3b3"]
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.125, 0.1875, 1e-05, 0.1875),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAvgAAAAAAAAC+AACAPQAAAAAAAAC+AACAPQAAAAAAAIA9AAAAvgAAAAAAAIA9")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_prpqt"]
+resource_name = "plane_1"
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.125, 0.1875, 1e-05, 0.1875),
+"attribute_data": PackedByteArray("AAAAAAAAAD8AAMA9AAAAPwAAwD0AABg/AAAAAAAAGD8="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"material": SubResource("StandardMaterial3D_j61yp"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAvgAAAAAAAAC+AACAPQAAAAAAAAC+AACAPQAAAAAAAIA9AAAAvgAAAAAAAIA9/3///////7//f///////v/9///////+//3///////78=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_cd3b3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prpqt"]
+resource_name = "medical_kit.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_qt1fn")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_m453e"]
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -0.125, 0.5, 0.5, 0.125),
+"format": 34359742465,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAgABAAQAAwACAAUABAAFAAIABQAGAAMAAAADAAYAAQAAAAcABgAHAAAABwAEAAEACAAHAAYABAAHAAgABgAFAAkACQAFAAQACQAKAAYABgAKAAgABAALAAkACAALAAQACgAJAAwADAAJAAsACAAKAA0ADAANAAoADQAOAAgACwAIAA4ADQAMAA8ACwAPAAwADwAOAA0ADgAPAAsA"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AACAPgAAgD0AAAC+AACAPgAAgD0AAAAAAACAPgAA4D4AAAAAAACAPgAA4D4AAAC+AABAPgAAAAAAAAAAAABAPgAAAD8AAAAAAABAPgAAAD8AAAC+AABAPgAAAAAAAAC+AABAvgAAAAAAAAC+AABAvgAAAD8AAAAAAABAvgAAAD8AAAC+AABAvgAAAAAAAAAAAACAvgAA4D4AAAAAAACAvgAA4D4AAAC+AACAvgAAgD0AAAC+AACAvgAAgD0AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_txg0r"]
+resource_name = "beveled_cuboid_selection"
+_surfaces = [{
+"aabb": AABB(-0.25, 0, -0.125, 0.5, 0.5, 0.125),
+"attribute_data": PackedByteArray("AACgPgAAoD4AAIA+AACgPgAAgD4AAAA+AACgPgAAAD4AAOA+AAAgPgAAwD4AACA+AADAPgAAAD4AAOA+AAAAPgAAgD4AAIA9AACAPgAAAAAAAOA+AAAAAAAA4D4AAIA9AADgPgAAQD4AAMA+AABAPgAAwD4AACA+AADgPgAAID4AAKA+AAAAPgAAwD4AAAA+AADAPgAAoD4AAKA+AACgPgAA4D4AAEA+AADAPgAAQD4AAMA+AABgPgAA4D4AAGA+AADgPgAAgD0AAOA+AAAAPgAAgD4AAAA+AACAPgAAgD0AAOA+AACAPgAAwD4AAIA+AADAPgAAYD4AAOA+AABgPgAAAD0AAAA/AAAAAAAA8D4AAAAAAACQPgAAAD0AAIA+AABgPgAAAD8AAGA+AACAPgAAgD4AAJA+AACAPgAA8D4AAAAAAABgPgAAAAAAAAA9AAAAPQAAAAAAAAA9AACAPgAAYD4AAIA+AABgPgAAAAAAAIA+AAAAPQAAgD4AAGA+"),
+"format": 34359742487,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAgACMAIwAlACQAJAAlACYAJgAnACQAKAApACoAKgArACgALAArACoAKgAtACwALAAtAC4ALgAvACwA"),
+"material": SubResource("StandardMaterial3D_prpqt"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("AACAPgAAgD0AAAC+AACAPgAAgD0AAAAAAACAPgAA4D4AAAAAAACAPgAA4D4AAAC+AABAPgAAAAAAAAC+AABAPgAAAAAAAAAAAACAPgAAgD0AAAAAAACAPgAAgD0AAAC+AABAvgAAAAAAAAC+AABAvgAAAAAAAAAAAABAPgAAAAAAAAAAAABAPgAAAAAAAAC+AACAvgAAgD0AAAC+AACAvgAAgD0AAAAAAABAvgAAAAAAAAAAAABAvgAAAAAAAAC+AACAvgAA4D4AAAC+AACAvgAA4D4AAAAAAACAvgAAgD0AAAAAAACAvgAAgD0AAAC+AABAvgAAAD8AAAC+AABAvgAAAD8AAAAAAACAvgAA4D4AAAAAAACAvgAA4D4AAAC+AABAPgAAAD8AAAC+AABAPgAAAD8AAAAAAABAvgAAAD8AAAAAAABAvgAAAD8AAAC+AACAPgAA4D4AAAC+AACAPgAA4D4AAAAAAABAPgAAAD8AAAAAAABAPgAAAD8AAAC+AABAvgAAAAAAAAAAAACAvgAAgD0AAAAAAACAvgAA4D4AAAAAAABAvgAAAD8AAAAAAABAPgAAAAAAAAAAAABAPgAAAD8AAAAAAACAPgAA4D4AAAAAAACAPgAAgD0AAAAAAACAPgAAgD0AAAC+AACAPgAA4D4AAAC+AABAPgAAAD8AAAC+AABAPgAAAAAAAAC+AABAvgAAAAAAAAC+AABAvgAAAD8AAAC+AACAvgAA4D4AAAC+AACAvgAAgD0AAAC+////f/////////9//////////3//////////f///////v/8///////+//z///////7//P///////v/8///////9/AAD///+//38AAP///7//fwAA////v/9/AAD///+//z//P///////P/8///////8//z///////z//P/////8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/8//7///wAA/z//v///AAD/P/+///8AAP8//7///wAA/3///////7//f///////v/9///////+//3///////7//v/+///////+//7///////7//v///////v/+///////9//3////+//3//f////7//f/9/////v/9//3////+//3//f////7//f/9/////v/9//3////+//3//f////7//////AAD/v/////8AAP+//////wAA/7//////AAD/v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_m453e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txg0r"]
+resource_name = "medical_kit.png"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_qt1fn")
+emission_enabled = true
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vefs7"]
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.125, 0.1875, 1e-05, 0.1875),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAvgAAAAAAAAC+AACAPQAAAAAAAAC+AACAPQAAAAAAAIA9AAAAvgAAAAAAAIA9")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qt1fn"]
+resource_name = "plane"
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.125, 0.1875, 1e-05, 0.1875),
+"attribute_data": PackedByteArray("AADAPQAAAD8AAEA+AAAAPwAAQD4AABg/AADAPQAAGD8="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"material": SubResource("StandardMaterial3D_txg0r"),
+"name": "medical_kit.png",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAvgAAAAAAAAC+AACAPQAAAAAAAAC+AACAPQAAAAAAAIA9AAAAvgAAAAAAAIA9/3///////7//f///////v/9///////+//3///////78=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vefs7")
+
+[node name="MedicalPack" type="Node3D"]
+script = ExtResource("1_j61yp")
+metadata/_custom_type_script = "uid://clceqxbv8ooou"
+
+[node name="InteractableObject" type="Area3D" parent="."]
+script = ExtResource("2_prpqt")
+prompt_text = "HEAL"
+cooldown_time = 3.0
+metadata/_custom_type_script = "uid://eaco83ig26x6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObject"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.00035095215)
+shape = SubResource("BoxShape3D_j61yp")
+
+[node name="medical_kit" parent="." instance=ExtResource("3_txg0r")]
+
+[node name="beveled_cuboid" parent="medical_kit/pack" index="0"]
+mesh = SubResource("ArrayMesh_r1rgw")
+
+[node name="plane_1" parent="medical_kit/pack" index="1"]
+mesh = SubResource("ArrayMesh_prpqt")
+
+[node name="beveled_cuboid_selection" parent="medical_kit" index="1"]
+mesh = SubResource("ArrayMesh_txg0r")
+
+[node name="plane" parent="medical_kit" index="2"]
+mesh = SubResource("ArrayMesh_qt1fn")
+
+[editable path="medical_kit"]

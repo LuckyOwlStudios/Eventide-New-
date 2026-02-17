@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c4c5uxqmdh6p5"
-path="res://.godot/imported/Lexend-SemiBold.ttf-5b0257c5175450824071c2fcd5a02286.fontdata"
+path="res://.godot/imported/Lexend-SemiBold.ttf-9066f933b8f2096d3305b9f768f144cd.fontdata"
 
 [deps]
 
-source_file="res://assets/font/Lexend/static/Lexend-SemiBold.ttf"
-dest_files=["res://.godot/imported/Lexend-SemiBold.ttf-5b0257c5175450824071c2fcd5a02286.fontdata"]
+source_file="res://Assets/font/Lexend/static/Lexend-SemiBold.ttf"
+dest_files=["res://.godot/imported/Lexend-SemiBold.ttf-9066f933b8f2096d3305b9f768f144cd.fontdata"]
 
 [params]
 

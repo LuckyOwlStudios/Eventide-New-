@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7rapoe3okoxp"
-path.s3tc="res://.godot/imported/wall_mount.png-40a114375b1145f695ced2539eec3818.s3tc.ctex"
+path.s3tc="res://.godot/imported/wall_mount.png-54bd77a0c34e19c603fbc69dca6b8000.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/models/object/surveillance_camera/wall_mount.png"
-dest_files=["res://.godot/imported/wall_mount.png-40a114375b1145f695ced2539eec3818.s3tc.ctex"]
+source_file="res://Assets/models/object/surveillance_camera/wall_mount.png"
+dest_files=["res://.godot/imported/wall_mount.png-54bd77a0c34e19c603fbc69dca6b8000.s3tc.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bwf6ewj76pxvj"
-path="res://.godot/imported/medical_kit.obj-c4496032d6160a39cbf6a3e3c2113e76.mesh"
+path="res://.godot/imported/medical_kit.obj-ae24c0e03b63ea9d0b369ae283686f78.mesh"
 
 [deps]
 
-files=["res://.godot/imported/medical_kit.obj-c4496032d6160a39cbf6a3e3c2113e76.mesh"]
+files=["res://.godot/imported/medical_kit.obj-ae24c0e03b63ea9d0b369ae283686f78.mesh"]
 
-source_file="res://assets/models/object/medical_kit/medical_kit.obj"
-dest_files=["res://.godot/imported/medical_kit.obj-c4496032d6160a39cbf6a3e3c2113e76.mesh", "res://.godot/imported/medical_kit.obj-c4496032d6160a39cbf6a3e3c2113e76.mesh"]
+source_file="res://Assets/models/object/medical_kit/medical_kit.obj"
+dest_files=["res://.godot/imported/medical_kit.obj-ae24c0e03b63ea9d0b369ae283686f78.mesh", "res://.godot/imported/medical_kit.obj-ae24c0e03b63ea9d0b369ae283686f78.mesh"]
 
 [params]
 

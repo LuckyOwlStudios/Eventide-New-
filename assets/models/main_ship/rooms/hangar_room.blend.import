@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bhurmqdq16v6k"
-path="res://.godot/imported/hangar_room.blend-dc2cc5547c28df985c58ba7a8893d141.scn"
+path="res://.godot/imported/hangar_room.blend-a0f47753e1afb13c5d26e7a9ad66babe.scn"
 
 [deps]
 
-source_file="res://assets/models/main_ship/rooms/hangar_room.blend"
-dest_files=["res://.godot/imported/hangar_room.blend-dc2cc5547c28df985c58ba7a8893d141.scn"]
+source_file="res://Assets/models/main_ship/rooms/hangar_room.blend"
+dest_files=["res://.godot/imported/hangar_room.blend-a0f47753e1afb13c5d26e7a9ad66babe.scn"]
 
 [params]
 
@@ -37,7 +37,20 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/glass.tres",
+"use_external/path": "uid://qcpq3pk0roaj"
+},
+"Orange": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://Assets/materials/paint/orange_paint.tres",
+"use_external/path": "uid://d2ybikg5orob4"
+}
+}
+}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
 blender/nodes/punctual_lights=true

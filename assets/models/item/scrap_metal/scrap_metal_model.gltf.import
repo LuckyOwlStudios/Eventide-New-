@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d1x3j0dgtdxvx"
-path="res://.godot/imported/scrap_metal_model.gltf-b6d29ad68cf9ee695c8223016f61b132.scn"
+path="res://.godot/imported/scrap_metal_model.gltf-93046b3c8fe6d3c5492092047b616cb5.scn"
 
 [deps]
 
-source_file="res://assets/models/item/scrap_metal/scrap_metal_model.gltf"
-dest_files=["res://.godot/imported/scrap_metal_model.gltf-b6d29ad68cf9ee695c8223016f61b132.scn"]
+source_file="res://Assets/models/item/scrap_metal/scrap_metal_model.gltf"
+dest_files=["res://.godot/imported/scrap_metal_model.gltf-93046b3c8fe6d3c5492092047b616cb5.scn"]
 
 [params]
 

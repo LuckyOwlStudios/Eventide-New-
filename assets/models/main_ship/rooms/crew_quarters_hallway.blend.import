@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ih82g6o4vfyk"
-path="res://.godot/imported/crew_quarters_hallway.blend-3fe085d2b78df584e502782564cf848c.scn"
+path="res://.godot/imported/crew_quarters_hallway.blend-870fa2612b75c2a5499df1b9b002c75c.scn"
 
 [deps]
 
-source_file="res://assets/models/main_ship/rooms/crew_quarters_hallway.blend"
-dest_files=["res://.godot/imported/crew_quarters_hallway.blend-3fe085d2b78df584e502782564cf848c.scn"]
+source_file="res://Assets/models/main_ship/rooms/crew_quarters_hallway.blend"
+dest_files=["res://.godot/imported/crew_quarters_hallway.blend-870fa2612b75c2a5499df1b9b002c75c.scn"]
 
 [params]
 

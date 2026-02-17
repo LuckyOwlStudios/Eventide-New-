@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://rc50edv14fhx"
-path="res://.godot/imported/point_light.fbx-15c325262246da020c66b472f160fd52.scn"
+path="res://.godot/imported/point_light.fbx-d8b976e3011433d736fe7aee174c2448.scn"
 
 [deps]
 
-source_file="res://assets/models/object/point_light/point_light.fbx"
-dest_files=["res://.godot/imported/point_light.fbx-15c325262246da020c66b472f160fd52.scn"]
+source_file="res://Assets/models/object/point_light/point_light.fbx"
+dest_files=["res://.godot/imported/point_light.fbx-d8b976e3011433d736fe7aee174c2448.scn"]
 
 [params]
 

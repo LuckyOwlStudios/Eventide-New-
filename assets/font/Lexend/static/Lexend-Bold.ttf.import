@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c4h3hx4il6kns"
-path="res://.godot/imported/Lexend-Bold.ttf-ea336a2223d403bcf78e3a1c559ee209.fontdata"
+path="res://.godot/imported/Lexend-Bold.ttf-d4c158a173017317fae0bcea0715cc0d.fontdata"
 
 [deps]
 
-source_file="res://assets/font/Lexend/static/Lexend-Bold.ttf"
-dest_files=["res://.godot/imported/Lexend-Bold.ttf-ea336a2223d403bcf78e3a1c559ee209.fontdata"]
+source_file="res://Assets/font/Lexend/static/Lexend-Bold.ttf"
+dest_files=["res://.godot/imported/Lexend-Bold.ttf-d4c158a173017317fae0bcea0715cc0d.fontdata"]
 
 [params]
 

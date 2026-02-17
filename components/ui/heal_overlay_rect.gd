@@ -1,14 +1,14 @@
 class_name HealOverlayRect
 extends TextureRect
 
-@export var health_container: HealthContainer
+@export var health: HealthAttribute
 var base_intensity: float
 var tween: Tween
 
 func _ready() -> void:
 	modulate.a = 0
-	if health_container:
-		health_container.value_changed.connect(_update)
+	if health:
+		health.value_changed.connect(_update)
 
 func _update(_previous_value: float, _current_value: float, change_amount: float, silent: bool):
 	if silent: 
