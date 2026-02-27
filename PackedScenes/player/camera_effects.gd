@@ -91,13 +91,13 @@ func _process_camera_tilt(delta: float) -> void:
 	var target_injury_tilt = injury_tilt_degrees if is_very_hurt else 0.0
 	current_injury_tilt = lerp(current_injury_tilt, target_injury_tilt, delta * injury_tilt_speed)
 	
-	# Get movement direction and vertical velocity
+	# Get movement direction and vertical velocityd
 	var move_dir = player.movement_dir.normalized()
 	var is_on_floor = player.is_on_floor()
 	var fall_velocity = player.velocity.y
 	
 	# Get the head's rotation to align tilt with view direction
-	var head_node = get_parent().get_parent()  # Camera3D -> Pitch -> Head
+	var head_node = player.yaw  # Camera3D -> Pitch -> Head
 	var head_basis = head_node.global_transform.basis
 	
 	# === HORIZONTAL TILT (Roll) ===

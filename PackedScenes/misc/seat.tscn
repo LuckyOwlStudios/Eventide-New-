@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://cplkbpfnv3f0x"]
 
-[ext_resource type="Script" uid="uid://dtb8ba7rbbbvj" path="res://PackedScenes/misc/seat.gd" id="1_dlw3i"]
+[ext_resource type="Script" uid="uid://dtb8ba7rbbbvj" path="res://PackedScenes/misc/sittable.gd" id="1_dlw3i"]
 [ext_resource type="Script" uid="uid://eaco83ig26x6" path="res://PackedScenes/objects/interactable_object.gd" id="1_qtm0x"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_36nxe"]
 size = Vector3(1, 1.5, 1)
 
-[node name="Seat" type="RemoteTransform3D" unique_id=1121923060]
+[node name="Seat" type="RemoteTransform3D" unique_id=1121923060 node_paths=PackedStringArray("leave_marker")]
 script = ExtResource("1_dlw3i")
+leave_marker = NodePath("Marker3D")
 metadata/_custom_type_script = "uid://dtb8ba7rbbbvj"
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=803393529]
+use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2085824061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5625, 0)

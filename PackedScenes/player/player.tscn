@@ -4,10 +4,13 @@
 [ext_resource type="Script" uid="uid://ds2drx2y3kgf7" path="res://PackedScenes/player/camera_effects.gd" id="2_dovo2"]
 [ext_resource type="Script" uid="uid://bst34bciivckn" path="res://PackedScenes/player/player.gd" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://ht70tvjbbvsa" path="res://PackedScenes/player/interaction_handler.gd" id="3_gmlin"]
-[ext_resource type="Script" uid="uid://bjpmu5sklv5h8" path="res://addons/raytraced_audio/raytraced_audio_listener.gd" id="3_ioxgp"]
+[ext_resource type="Script" uid="uid://bwg28flpmpsq7" path="res://PackedScenes/player/camera_rig.gd" id="3_xwr5w"]
+[ext_resource type="Script" uid="uid://c0l2jxknctp5j" path="res://PackedScenes/player/leaning.gd" id="4_c6gbc"]
+[ext_resource type="Script" uid="uid://dw46b1oeanto4" path="res://addons/shaker/src/Vector3/shaker_component3D.gd" id="4_vvqcj"]
 [ext_resource type="Texture2D" uid="uid://eua1cyifhgbg" path="res://Assets/textures/gui/hud/crosshairs/interact.png" id="5_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://bd4sa43ajcr3u" path="res://Assets/4258752618148123634.jpg" id="5_qek5x"]
+[ext_resource type="Script" uid="uid://b5kuimoe14g83" path="res://addons/shaker/src/Vector3/ShakerReceiver3D.gd" id="5_k0k7v"]
 [ext_resource type="Script" uid="uid://cgcwa0a1wgaxn" path="res://Components/movement/mouse_input_component.gd" id="6_75vfm"]
+[ext_resource type="Script" uid="uid://cpfi6eumor7na" path="res://Components/sit_handler.gd" id="10_ovrto"]
 [ext_resource type="Script" uid="uid://ccspwtn88f3e6" path="res://Components/attributes/types/stamina_attribute.gd" id="11_1y43v"]
 [ext_resource type="Script" uid="uid://cj3hd7n1315ul" path="res://Components/physics/orientator.gd" id="12_fm80t"]
 [ext_resource type="Script" uid="uid://d3w327n0sop6f" path="res://Components/movement/player_controlled_walking_controller.gd" id="12_gx1jg"]
@@ -20,38 +23,17 @@
 [ext_resource type="Script" uid="uid://byluyce3h3ody" path="res://Components/attributes/types/health_attribute.gd" id="21_3j4b4"]
 [ext_resource type="Script" uid="uid://6feqy75us2hs" path="res://PackedScenes/player/cosmic_timer.gd" id="22_yj68g"]
 [ext_resource type="Script" uid="uid://didr3qf7ej8rf" path="res://PackedScenes/ui/room_label.gd" id="24_cnsyf"]
+[ext_resource type="PackedScene" uid="uid://bl2wcdrsjb7an" path="res://PackedScenes/ui/menu/pause/pause_menu.tscn" id="24_vvqcj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ydkj"]
 
 [sub_resource type="Animation" id="Animation_fm80t"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Yaw/Pitch/CameraEffects:fov")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [75.0]
-}
 
 [sub_resource type="Animation" id="Animation_je7p5"]
 resource_name = "warp"
 length = 15.0
 step = 0.125
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Yaw/Pitch/CameraEffects:fov")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 14.875, 15),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [75.0, 100.0, 75.0]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gx1jg"]
 _data = {
@@ -59,12 +41,8 @@ _data = {
 &"warp": SubResource("Animation_je7p5")
 }
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5gtgg"]
-albedo_texture = ExtResource("5_qek5x")
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_p47bc"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ydkj"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_y6mod"]
+radius = 32.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3j4b4"]
 content_margin_left = 2.0
@@ -102,37 +80,55 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 6
 
-[node name="Player" unique_id=859357007 groups=["Player"] instance=ExtResource("1_dovo2")]
+[node name="Player" unique_id=859357007 node_paths=PackedStringArray("pitch") groups=["Player"] instance=ExtResource("1_dovo2")]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("2_gmlin")
+pitch = NodePath("YawRot/CameraRig/Yaw/Pitch")
 
-[node name="RaytracedAudioListener" type="AudioListener3D" parent="." index="0" unique_id=869866144]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-current = true
-script = ExtResource("3_ioxgp")
-metadata/_custom_type_script = "uid://bjpmu5sklv5h8"
+[node name="CollisionShape3D" parent="." index="0" unique_id=1776394712]
+shape = SubResource("CapsuleShape3D_8ydkj")
 
-[node name="CameraEffects" type="Camera3D" parent="Yaw/Pitch" index="0" unique_id=760625037 node_paths=PackedStringArray("player")]
+[node name="CameraRig" type="Node3D" parent="YawRot" parent_id_path=PackedInt32Array(312496970) index="0" unique_id=1364051031 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+script = ExtResource("3_xwr5w")
+player = NodePath("../..")
+
+[node name="Yaw" type="Node3D" parent="YawRot/CameraRig" index="0" unique_id=1597648399]
+
+[node name="Pitch" type="Node3D" parent="YawRot/CameraRig/Yaw" index="0" unique_id=1854788122]
+
+[node name="LeaningComponent" type="Node3D" parent="YawRot/CameraRig/Yaw/Pitch" index="0" unique_id=1685969178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = ExtResource("4_c6gbc")
+metadata/_custom_type_script = "uid://c0l2jxknctp5j"
+
+[node name="SpringArm3D" type="SpringArm3D" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent" index="0" unique_id=1521077630]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Head" type="Node3D" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D" index="0" unique_id=1713527401]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="CameraEffects" type="Camera3D" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head" index="0" unique_id=760625037 node_paths=PackedStringArray("player")]
 far = 8000.0
 script = ExtResource("2_dovo2")
-player = NodePath("../../..")
+player = NodePath("../../../../../../../..")
 metadata/_custom_type_script = "uid://ds2drx2y3kgf7"
 
-[node name="CameraAnimationPlayer" type="AnimationPlayer" parent="Yaw/Pitch/CameraEffects" index="0" unique_id=197981158]
-root_node = NodePath("../../../..")
+[node name="CameraAnimationPlayer" type="AnimationPlayer" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects" index="0" unique_id=197981158]
+root_node = NodePath("../../../../../../../../../../..")
 libraries/ = SubResource("AnimationLibrary_gx1jg")
 
-[node name="InteractionHandler" type="RayCast3D" parent="Yaw/Pitch/CameraEffects" index="1" unique_id=1236926489 node_paths=PackedStringArray("player")]
+[node name="InteractionHandler" type="RayCast3D" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects" index="1" unique_id=1236926489 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -2, 0)
 collision_mask = 4
 collide_with_areas = true
 script = ExtResource("3_gmlin")
-player = NodePath("../../../..")
+player = NodePath("../../../../../../../../..")
 metadata/_custom_type_script = "uid://ht70tvjbbvsa"
 
-[node name="FullScreen" type="Control" parent="Yaw/Pitch/CameraEffects/InteractionHandler" index="0" unique_id=133909907]
+[node name="FullScreen" type="Control" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects/InteractionHandler" index="0" unique_id=133909907]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -142,7 +138,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Center" type="Control" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen" index="0" unique_id=1543239493]
+[node name="Center" type="Control" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects/InteractionHandler/FullScreen" index="0" unique_id=1543239493]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -157,7 +153,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen/Center" index="0" unique_id=104349913]
+[node name="TextureRect" type="TextureRect" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects/InteractionHandler/FullScreen/Center" index="0" unique_id=104349913]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -175,7 +171,7 @@ size_flags_vertical = 4
 texture = ExtResource("5_5gtgg")
 expand_mode = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Yaw/Pitch/CameraEffects/InteractionHandler/FullScreen/Center" index="1" unique_id=1403865388]
+[node name="RichTextLabel" type="RichTextLabel" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects/InteractionHandler/FullScreen/Center" index="1" unique_id=1403865388]
 layout_mode = 0
 offset_left = -110.0
 offset_top = 94.0
@@ -189,42 +185,56 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Yaw/Pitch/CameraEffects" index="2" unique_id=1676497125]
+[node name="SpotLight3D" type="SpotLight3D" parent="YawRot/CameraRig/Yaw/Pitch/LeaningComponent/SpringArm3D/Head/CameraEffects" index="2" unique_id=1676497125]
 spot_range = 10.564196
 spot_angle = 57.749157
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Yaw" index="1" unique_id=1672666423]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -0.625, 0)
-material_override = SubResource("StandardMaterial3D_5gtgg")
-mesh = SubResource("CapsuleMesh_p47bc")
-skeleton = NodePath("../..")
+[node name="ShakerComponent3D" type="Node3D" parent="." index="5" unique_id=215832159 node_paths=PackedStringArray("Targets")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+script = ExtResource("4_vvqcj")
+custom_target = true
+Targets = [NodePath("../YawRot/CameraRig")]
 
-[node name="CollisionShape3D" parent="." index="2"]
-shape = SubResource("CapsuleShape3D_8ydkj")
+[node name="ShakerReceiver3D" type="Node3D" parent="ShakerComponent3D" index="0" unique_id=587223577]
+script = ExtResource("5_k0k7v")
 
-[node name="PlayerControlledWalkingController" type="Node" parent="." index="6" unique_id=1906689789 node_paths=PackedStringArray("character")]
+[node name="Area3D" type="Area3D" parent="ShakerComponent3D/ShakerReceiver3D" index="0" unique_id=1130781716]
+collision_layer = 0
+collision_mask = 512
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShakerComponent3D/ShakerReceiver3D/Area3D" index="0" unique_id=1633091559]
+shape = SubResource("SphereShape3D_y6mod")
+
+[node name="SittingComponent" type="Node" parent="." index="6" unique_id=110874422 node_paths=PackedStringArray("subject")]
+script = ExtResource("10_ovrto")
+subject = NodePath("..")
+metadata/_custom_type_script = "uid://1ul7vtj0ummx"
+
+[node name="PlayerControlledWalkingController" type="Node" parent="." index="7" unique_id=1906689789 node_paths=PackedStringArray("character")]
 script = ExtResource("12_gx1jg")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://d3w327n0sop6f"
 
-[node name="MouseInputComponent" type="Node" parent="." index="7" unique_id=144856201 node_paths=PackedStringArray("character")]
+[node name="MouseInputRotator" type="Node" parent="." index="8" unique_id=1240058985 node_paths=PackedStringArray("yaw_nodes", "pitch_nodes")]
 script = ExtResource("6_75vfm")
-character = NodePath("..")
+yaw_nodes = [NodePath("../YawRot")]
+pitch_nodes = [NodePath("../YawRot/CameraRig/Yaw/Pitch")]
 metadata/_custom_type_script = "uid://cgcwa0a1wgaxn"
 
-[node name="HealthAttribute" type="Node" parent="." index="8" unique_id=519533604]
+[node name="HealthAttribute" type="Node" parent="." index="9" unique_id=519533604]
 script = ExtResource("21_3j4b4")
 metadata/_custom_type_script = "uid://byluyce3h3ody"
 
-[node name="StaminaAttribute" type="Node" parent="." index="9" unique_id=999830580]
+[node name="StaminaAttribute" type="Node" parent="." index="10" unique_id=999830580]
 script = ExtResource("11_1y43v")
 metadata/_custom_type_script = "uid://ccspwtn88f3e6"
 
-[node name="OrientationComponent" type="Node" parent="." index="10" unique_id=178026838]
+[node name="OrientationComponent" type="Node" parent="." index="11" unique_id=178026838]
 script = ExtResource("12_fm80t")
 metadata/_custom_type_script = "uid://cj3hd7n1315ul"
 
-[node name="HUD" type="Control" parent="." index="11" unique_id=1790231570]
+[node name="HUD" type="Control" parent="." index="12" unique_id=1790231570]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -329,3 +339,5 @@ text = "Room"
 script = ExtResource("24_cnsyf")
 character = NodePath("../..")
 metadata/_custom_type_script = "uid://didr3qf7ej8rf"
+
+[node name="PauseComponent" parent="." index="13" unique_id=2085424170 instance=ExtResource("24_vvqcj")]

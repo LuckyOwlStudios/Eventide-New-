@@ -26,7 +26,7 @@ buses/default_bus_layout="uid://br6ewuajf5wu7"
 [autoload]
 
 EventHandler="*res://Game/singtons/event_handler.gd"
-Shaker="*uid://deonu50vjdifj"
+Shaker="*uid://blomsue3ltqn7"
 CodeUtil="*res://Game/singtons/code_util.gd"
 WorldHandler="*res://Game/singtons/world_manager.gd"
 AudioManager="*uid://bqe6prkvlbwr"

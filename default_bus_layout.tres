@@ -1,5 +1,7 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://br6ewuajf5wu7"]
 
+[sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_j3pel"]
+
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_j3pel"]
 resource_name = "reverb"
 hipass = 1.0
@@ -8,6 +10,8 @@ hipass = 1.0
 resource_name = "pan"
 
 [resource]
+bus/0/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
+bus/0/effect/0/enabled = true
 bus/1/name = &"RaytracedReverb"
 bus/1/solo = false
 bus/1/mute = false

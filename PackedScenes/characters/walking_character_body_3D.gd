@@ -54,13 +54,7 @@ func _ready() -> void:
 	# General Initiation
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
-	# Head Initiation
-	head_height = height * 0.8
-	yaw.position.y = head_height
-	
 	# Collision Initiation
-	collision_shape.get_shape().set("radius", width / 2)
-	collision_shape.get_shape().set("height", height)
 	step_ahead_ray_cast.target_position.y = -(max_step_height  + 0.05)
 	step_below_ray_cast.target_position.y = -(max_step_height  + 0.25)
 	
@@ -85,14 +79,6 @@ var was_very_hurt: bool = false
 func _physics_process(delta: float) -> void:
 	# Update speed based on current movement type and modifiers
 	handle_gravity(delta)
-	if is_crouching() or is_sneaking():
-		yaw.position.y = lerp(yaw.position.y, head_height / 2, delta * 10.0)
-		collision_shape.get_shape().set("height", height / 2)
-		collision_shape.position.y = 0.5
-	else:
-		yaw.position.y = lerp(yaw.position.y, head_height, delta * 10.0)
-		collision_shape.get_shape().set("height", height)
-		collision_shape.position.y = 1.0
 	
 	if not _snap_up_stairs_check(delta):
 		move_and_slide()
@@ -192,7 +178,7 @@ func _snap_up_stairs_check(delta) -> bool:
 
 ## Whether or not this character can move
 func can_move() -> bool:
-	return _can_move_predicates.is_empty() and not is_sitting()
+	return _can_move_predicates.is_empty() and not sitting_component.is_sitting
 
 ## Add a reason this character can't move
 func add_can_move_predicate(unique_id: int, reason: String):
@@ -205,7 +191,7 @@ func remove_can_move_predicate(unique_id: int):
 ## Whether or not this character can sprint
 func can_boost() -> bool:
 	# If any predicate returns true (blocking condition), can't boost
-	return _can_run_predicates.is_empty() and on_floor() and not is_sitting() and has_stamina() and get_stamina().can_consume(1)
+	return _can_run_predicates.is_empty() and on_floor() and not sitting_component.is_sitting and has_stamina() and get_stamina().can_consume(1)
 
 ## Add a reason this character can't run
 func add_can_run_predicate(unique_id: int, reason: String):

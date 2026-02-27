@@ -9,12 +9,8 @@ signal room_changed()
 ## Optional: A container for an [InventoryComponent]
 @export var inventory_container: Inventory
 
-var _is_sitting: bool = false:
-	set(value):
-		_is_sitting = value
-		collision_shape.disabled = _is_sitting
-		set_physics_process(!_is_sitting)
-var seat: Sittable
+@onready var sitting_component: SittableHandler = $SittingComponent
+@onready var mouse_input_rotator: MouseInputRotator = $MouseInputRotator
 
 # This is to get the current room the character is in.
 var current_room: Room
@@ -26,12 +22,14 @@ var forward_move_direction: Vector3
 var right_move_direction: Vector3
 var up: Vector3
 
-@onready var yaw: Node3D = $Yaw
-@onready var pitch: Node3D = $Yaw/Pitch
+@export var pitch: Node3D
+
+@onready var yaw: Node3D = $YawRot
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 func _ready() -> void:
 	_setup_collisions()
+	_handle_sitting_functionality()
 
 func _setup_collisions():
 	CollisionHandler.set_collision_layers_to_be_in(self, 
@@ -39,6 +37,21 @@ func _setup_collisions():
 	CollisionHandler.set_collision_layers_to_scan_for(self, 
 		CollisionHandler.WORLD, 
 		CollisionHandler.CHARACTERS)
+
+func _handle_sitting_functionality():
+	sitting_component.sits_down.connect(sits_down)
+	sitting_component.stands_up.connect(stands_up)
+
+func sits_down(seat: Sittable):
+	collision_shape.disabled = true
+	velocity = Vector3.ZERO
+	set_physics_process(false)
+	mouse_input_rotator.yaw_clamp = seat.max_look_angle
+
+func stands_up():
+	collision_shape.disabled = false
+	set_physics_process(true)
+	mouse_input_rotator.yaw_clamp = 0
 
 func die():
 	EventHandler.character_dies.emit(self)
@@ -73,13 +86,3 @@ func has_stamina() -> bool:
 
 func get_stamina() -> StaminaAttribute:
 	return attributes.get(AttributeHelper.TYPE.STAMINA)
-
-func set_sitting(value):
-	_is_sitting = value
-
-func is_sitting() -> bool:
-	return _is_sitting
-
-func _input(event: InputEvent) -> void:
-	if is_sitting() and Input.is_action_pressed("crouch"):
-		seat.get_off(self)

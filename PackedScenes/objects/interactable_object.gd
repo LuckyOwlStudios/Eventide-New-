@@ -5,7 +5,7 @@ extends Area3D
 @export var show_cooldown: bool = false
 @export var cooldown_time: float = 0.0  # Set to 0 for no cooldown
 
-signal interacted(player: Player)
+signal interacted(subject: Node3D)
 signal cooldown_started
 signal cooldown_finished
 signal cooldown_stopped  # New signal for when cooldown is interrupted
@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		if cooldown_timer <= 0:
 			finish_cooldown()
 
-func prompt(player: Player) -> String:
+func prompt(subject: Node3D) -> String:
 	if is_on_cooldown:
 		if can_do_cooldown and show_cooldown:
 			return "Cooldown: %.1fs" % cooldown_timer
@@ -47,13 +47,13 @@ func prompt(player: Player) -> String:
 	elif not can_do_cooldown:
 		return "No Power"
 	elif custom_prompt_callback:
-		return custom_prompt_callback.call(player)
+		return custom_prompt_callback.call(subject)
 	else:
 		return prompt_text
 
-func interact(player: Player) -> void:
+func interact(subject: Node3D) -> void:
 	# Check custom interaction condition if callback is set
-	if can_interact_callback and not can_interact_callback.call(player):
+	if can_interact_callback and not can_interact_callback.call(subject):
 		return
 	
 	if not can_interact or is_on_cooldown:
@@ -63,7 +63,7 @@ func interact(player: Player) -> void:
 	if not can_do_cooldown:
 		return
 		
-	interacted.emit(player)
+	interacted.emit(subject)
 	
 	# Start cooldown if cooldown_time is set
 	if cooldown_time > 0:
